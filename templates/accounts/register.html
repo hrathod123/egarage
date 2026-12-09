@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {{ role_label }} Registration | eGarage
+{% endblock %}
+
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-layout container">
+
+        <div class="auth-banner">
+
+            <span class="eyebrow">
+                JOIN EGARAGE
+            </span>
+
+            {% if role == "service_provider" %}
+
+                <h1>
+                    Grow your garage business.
+                </h1>
+
+                <p>
+                    Connect with customers, manage bookings
+                    and showcase your vehicle services.
+                </p>
+
+                <ul class="benefit-list">
+
+                    <li>List your garage services</li>
+
+                    <li>Manage customer bookings</li>
+
+                    <li>Build customer trust</li>
+
+                    <li>Monitor your business performance</li>
+
+                </ul>
+
+            {% else %}
+
+                <h1>
+                    Better care for your vehicle.
+                </h1>
+
+                <p>
+                    Find professional garages and manage
+                    your vehicle servicing in one place.
+                </p>
+
+                <ul class="benefit-list">
+
+                    <li>Discover nearby garages</li>
+
+                    <li>Book convenient time slots</li>
+
+                    <li>Track your service progress</li>
+
+                    <li>Pay securely online</li>
+
+                </ul>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="auth-card">
+
+            <span class="eyebrow text-primary">
+
+                {{ role_label }} ACCOUNT
+
+            </span>
+
+            <h2>Create your account</h2>
+
+            <p class="muted">
+
+                Enter your details to get started.
+
+            </p>
+
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                {% include "accounts/form_fields.html" %}
+
+                <button type="submit"
+                        class="btn btn-primary btn-full">
+
+                    Create {{ role_label }} Account
+
+                </button>
+
+            </form>
+
+
+            <div class="auth-footer">
+
+                <p>
+                    Already have an account?
+
+                    <a href="{% url 'accounts:login' %}">
+                        Login
+                    </a>
+                </p>
+
+                {% if role == "customer" %}
+
+                    <p>
+                        Own a garage?
+
+                        <a href="{% url 'accounts:provider_register' %}">
+                            Register as a provider
+                        </a>
+                    </p>
+
+                {% else %}
+
+                    <p>
+                        Need a vehicle service?
+
+                        <a href="{% url 'accounts:customer_register' %}">
+                            Register as a customer
+                        </a>
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

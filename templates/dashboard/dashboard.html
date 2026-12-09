@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {{ dashboard_title }} | eGarage
+{% endblock %}
+
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="dashboard-header">
+
+            <div>
+
+                <span class="eyebrow text-primary">
+
+                    {{ user.get_role_display }} ACCOUNT
+
+                </span>
+
+                <h1>{{ dashboard_title }}</h1>
+
+                <p class="muted">
+
+                    {{ dashboard_description }}
+
+                </p>
+
+            </div>
+
+            <span class="status-badge">
+
+                Active Account
+
+            </span>
+
+        </div>
+
+
+        <div class="welcome-panel">
+
+            <h2>
+
+                Welcome,
+                {{ user.first_name|default:user.username }}!
+
+            </h2>
+
+            <p>
+
+                You have successfully logged in
+                to your eGarage account.
+
+            </p>
+
+        </div>
+
+
+        <div class="stats-grid">
+
+            {% for label, value, detail in cards %}
+
+                <article class="stat-card">
+
+                    <p>{{ label }}</p>
+
+                    <h2>{{ value }}</h2>
+
+                    <span>{{ detail }}</span>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="dashboard-details">
+
+            <div class="panel">
+
+                <h2>Account Information</h2>
+
+                <dl class="account-details">
+
+                    <dt>Username</dt>
+
+                    <dd>{{ user.username }}</dd>
+
+                    <dt>Full Name</dt>
+
+                    <dd>
+                        {{ user.get_full_name|default:"Not provided" }}
+                    </dd>
+
+                    <dt>Email</dt>
+
+                    <dd>
+                        {{ user.email|default:"Not provided" }}
+                    </dd>
+
+                    <dt>Phone</dt>
+
+                    <dd>
+                        {{ user.phone|default:"Not provided" }}
+                    </dd>
+
+                    <dt>Role</dt>
+
+                    <dd>
+                        {{ user.get_role_display }}
+                    </dd>
+
+                </dl>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h2>Getting Started</h2>
+
+                {% if user.role == "admin" %}
+
+                    <p class="muted">
+
+                        Manage platform data through
+                        the administration panel.
+
+                    </p>
+
+                    <a href="{% url 'admin:index' %}"
+                       class="btn btn-primary">
+
+                        Open Administration
+
+                    </a>
+
+                {% elif user.role == "service_provider" %}
+
+                    <p class="muted">
+
+                        Your service provider account
+                        is ready.
+
+                    </p>
+
+                    <p>
+
+                        Garage registration and service
+                        management will be available
+                        in the upcoming modules.
+
+                    </p>
+
+                {% else %}
+
+                    <p class="muted">
+
+                        Your customer account
+                        is ready.
+
+                    </p>
+
+                    <p>
+
+                        Vehicle management, garage search
+                        and booking functionality will
+                        be available in the upcoming modules.
+
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

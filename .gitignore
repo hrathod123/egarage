@@ -1,0 +1,29 @@
+@'
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Database
+db.sqlite3
+db.sqlite3-journal
+
+# Django files
+media/
+staticfiles/
+*.log
+
+# IDE files
+.vscode/
+.idea/
+'@ | Set-Content -Encoding ascii .gitignore

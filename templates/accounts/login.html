@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Login | eGarage
+{% endblock %}
+
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-layout container">
+
+        <div class="auth-banner">
+
+            <span class="eyebrow">
+                WELCOME TO EGARAGE
+            </span>
+
+            <h1>
+                Your vehicle.<br>
+                Our priority.
+            </h1>
+
+            <p>
+                Book trusted garages, track your vehicle
+                service and manage everything in one place.
+            </p>
+
+            <ul class="benefit-list">
+
+                <li>Convenient service booking</li>
+
+                <li>Transparent service pricing</li>
+
+                <li>Easy service tracking</li>
+
+                <li>Secure digital payments</li>
+
+            </ul>
+
+        </div>
+
+
+        <div class="auth-card login-card">
+
+            <span class="eyebrow text-primary">
+                WELCOME BACK
+            </span>
+
+            <h2>Sign in to eGarage</h2>
+
+            <p class="muted">
+                Enter your username and password.
+            </p>
+
+
+            <form method="post"
+                  action="{% url 'accounts:login' %}">
+
+                {% csrf_token %}
+
+                {% include "accounts/form_fields.html" %}
+
+                <button type="submit"
+                        class="btn btn-primary btn-full">
+
+                    Sign In
+
+                </button>
+
+            </form>
+
+
+            <div class="auth-footer">
+
+                <p>
+                    New to eGarage?
+
+                    <a href="{% url 'accounts:customer_register' %}">
+                        Create account
+                    </a>
+                </p>
+
+                <p>
+                    Garage owner?
+
+                    <a href="{% url 'accounts:provider_register' %}">
+                        Become a partner
+                    </a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

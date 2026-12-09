@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+
+{% block title %}
+    eGarage | Smart Vehicle Servicing
+{% endblock %}
+
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+
+                SMART VEHICLE SERVICING
+
+            </span>
+
+            <h1>
+
+                Professional care for
+                every vehicle.
+
+            </h1>
+
+            <p>
+
+                Discover trusted garages, book vehicle
+                services, track maintenance and manage
+                your service journey with eGarage.
+
+            </p>
+
+
+            <div class="hero-actions">
+
+                {% if user.is_authenticated %}
+
+                    <a class="btn btn-primary"
+                       href="{% url 'dashboard:home' %}">
+
+                        Open Dashboard
+
+                    </a>
+
+                {% else %}
+
+                    <a class="btn btn-primary"
+                       href="{% url 'accounts:customer_register' %}">
+
+                        Get Started
+
+                    </a>
+
+                    <a class="btn btn-outline"
+                       href="{% url 'accounts:provider_register' %}">
+
+                        Join as a Partner
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-service-card">
+
+            <span class="eyebrow">
+
+                THE EGARAGE EXPERIENCE
+
+            </span>
+
+            <h2>Service made simple.</h2>
+
+            <div class="hero-step">
+
+                <span>01</span>
+
+                <div>
+                    <strong>Find a garage</strong>
+                    <p>Discover suitable service providers.</p>
+                </div>
+
+            </div>
+
+            <div class="hero-step">
+
+                <span>02</span>
+
+                <div>
+                    <strong>Book a service</strong>
+                    <p>Choose your preferred time slot.</p>
+                </div>
+
+            </div>
+
+            <div class="hero-step">
+
+                <span>03</span>
+
+                <div>
+                    <strong>Track and pay</strong>
+                    <p>Manage your service journey.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow text-primary">
+
+                OUR SERVICES
+
+            </span>
+
+            <h2>Everything your vehicle needs</h2>
+
+            <p class="muted">
+
+                Explore the services our platform is
+                designed to support.
+
+            </p>
+
+        </div>
+
+
+        <div class="service-grid">
+
+            <article class="service-card">
+
+                <span class="service-number">01</span>
+
+                <h3>General Maintenance</h3>
+
+                <p>
+                    Regular servicing and vehicle
+                    maintenance.
+                </p>
+
+            </article>
+
+
+            <article class="service-card">
+
+                <span class="service-number">02</span>
+
+                <h3>Vehicle Repairs</h3>
+
+                <p>
+                    Mechanical and general vehicle
+                    repair services.
+                </p>
+
+            </article>
+
+
+            <article class="service-card">
+
+                <span class="service-number">03</span>
+
+                <h3>Car Wash</h3>
+
+                <p>
+                    Professional interior and exterior
+                    vehicle cleaning.
+                </p>
+
+            </article>
+
+
+            <article class="service-card">
+
+                <span class="service-number">04</span>
+
+                <h3>Detailing</h3>
+
+                <p>
+                    Specialized vehicle detailing
+                    and appearance care.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
