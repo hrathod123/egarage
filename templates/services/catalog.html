@@ -1,101 +1,233 @@
-{% extends "base.html" %}
+{% extends "services/discovery_base.html" %}
 
-{% block title %}Explore Services | eGarage{% endblock %}
+{% block title %}Find Vehicle Services | eGarage{% endblock %}
 
 {% block content %}
+
 
 <section class="catalog-hero">
 
     <div class="container">
 
         <span class="eyebrow">
-            VEHICLE SERVICE MARKETPLACE
+            DISCOVER NEARBY GARAGES
         </span>
 
-        <h1>Find the right service for your vehicle.</h1>
+        <h1>
+            Find the right service, near you.
+        </h1>
 
         <p>
-            Explore available services from approved garages
-            with transparent pricing and estimated duration.
+            Search vehicle services, compare prices
+            and discover approved garages near
+            your preferred location.
         </p>
 
     </div>
 
 </section>
 
-<section class="section">
 
-    <div class="container">
+<section class="section discovery-section">
 
-        <div class="review-filters">
+    <div class="container discovery-layout">
 
-            <a href="{% url 'services:catalog' %}"
-               class="btn btn-primary">
-                All Services
-            </a>
 
-            {% for category in categories %}
+        <!-- SEARCH FILTERS -->
 
-                <a href="{% url 'core:category' category.pk %}#available-services"
-                   class="btn btn-secondary">
-                    {{ category.name }}
+        <aside class="panel search-sidebar">
+
+            <div class="filter-heading">
+
+                <div>
+
+                    <span class="eyebrow text-primary">
+                        CUSTOMIZE SEARCH
+                    </span>
+
+                    <h2>Search & Filters</h2>
+
+                </div>
+
+                <a href="{% url 'services:catalog' %}"
+                   class="reset-link">
+
+                    Reset All
+
                 </a>
-
-            {% endfor %}
-
-        </div>
-
-        <div class="page-heading">
-
-            <div>
-
-                <h1>Available Services</h1>
-
-                <p class="muted">
-
-                    {{ page_obj.paginator.count }}
-                    service{{ page_obj.paginator.count|pluralize }} available
-
-                </p>
 
             </div>
 
+
+            <form method="get"
+                  id="serviceSearchForm"
+                  action="{% url 'services:catalog' %}">
+
+
+                <!-- BROWSER LOCATION -->
+
+                <div class="location-search-panel">
+
+                    <h3>Find Services Near Me</h3>
+
+                    <p>
+                        Share your approximate location
+                        to calculate nearby garage distances.
+                    </p>
+
+                    <button type="button"
+                            id="useSearchLocation"
+                            class="btn btn-secondary btn-full">
+
+                        Use My Current Location
+
+                    </button>
+
+                    <button type="button"
+                            id="clearSearchLocation"
+                            class="btn btn-secondary btn-full">
+
+                        Clear Location Fields
+
+                    </button>
+
+                    <p id="searchLocationMessage"
+                       class="location-feedback"
+                       role="status"
+                       aria-live="polite">
+                    </p>
+
+                    <small>
+                        Location is optional.
+                        You can also search by city or pincode.
+                    </small>
+
+                </div>
+
+
+                <!-- DJANGO FORM FIELDS -->
+
+                {% include "accounts/form_fields.html" %}
+
+
+                <div class="filter-actions">
+
+                    <button type="submit"
+                            class="btn btn-primary btn-full">
+
+                        Apply Search & Filters
+
+                    </button>
+
+                    <a href="{% url 'services:catalog' %}"
+                       class="btn btn-secondary btn-full">
+
+                        Clear All Filters
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </aside>
+
+
+        <!-- SEARCH RESULTS -->
+
+        <div class="search-results">
+
+            <div class="panel results-heading">
+
+                <div>
+
+                    <span class="eyebrow text-primary">
+                        SERVICE MARKETPLACE
+                    </span>
+
+                    <h2>Available Services</h2>
+
+                    {% if filters_valid %}
+
+                        <p class="muted">
+
+                            {{ page_obj.paginator.count }}
+                            service{{ page_obj.paginator.count|pluralize }}
+                            found
+
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            {% if not filters_valid %}
+
+                <div class="alert error" role="alert">
+
+                    Please correct the search filters
+                    and try again.
+
+                </div>
+
+            {% endif %}
+
+
+            {% if has_search_location %}
+
+                <div class="alert info">
+
+                    Distances are approximate straight-line
+                    distances, not driving distances.
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- CATEGORY SHORTCUTS -->
+
+            <div class="category-shortcuts">
+
+                <a href="{% url 'services:catalog' %}"
+                   class="btn btn-secondary">
+
+                    All Services
+
+                </a>
+
+                {% for category in categories %}
+
+                    <a href="{% url 'services:catalog' %}?category={{ category.pk }}"
+                       class="btn btn-secondary">
+
+                        {{ category.name }}
+
+                    </a>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- MAP -->
+
+            {% include "services/garage_map.html" %}
+
+
+            <!-- SERVICE CARDS -->
+
+            {% include "services/service_cards.html" with services=page_obj show_metrics=True %}
+
+
+            <!-- PAGINATION -->
+
+            {% include "services/pagination.html" %}
+
         </div>
-
-        {% include "services/service_cards.html" with services=page_obj %}
-
-        {% if page_obj.paginator.num_pages > 1 %}
-
-            <nav class="pagination" aria-label="Service pages">
-
-                {% if page_obj.has_previous %}
-
-                    <a href="?page={{ page_obj.previous_page_number }}"
-                       class="btn btn-secondary">
-                        Previous
-                    </a>
-
-                {% endif %}
-
-                <span>
-
-                    Page {{ page_obj.number }}
-                    of {{ page_obj.paginator.num_pages }}
-
-                </span>
-
-                {% if page_obj.has_next %}
-
-                    <a href="?page={{ page_obj.next_page_number }}"
-                       class="btn btn-secondary">
-                        Next
-                    </a>
-
-                {% endif %}
-
-            </nav>
-
-        {% endif %}
 
     </div>
 

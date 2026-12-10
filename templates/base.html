@@ -26,6 +26,8 @@
     <link rel="stylesheet"
           href="{% static 'css/services.css' %}">
 
+    {% block extra_head %}{% endblock %}
+
 </head>
 
 <body>
@@ -34,8 +36,11 @@
 
         <div class="container nav-inner">
 
-            <a class="brand" href="{% url 'core:home' %}">
+            <a class="brand"
+               href="{% url 'core:home' %}">
+
                 e<span>Garage</span>
+
             </a>
 
             <button class="menu-toggle"
@@ -44,7 +49,9 @@
                     aria-label="Toggle navigation"
                     aria-controls="navLinks"
                     aria-expanded="false">
+
                 &#9776;
+
             </button>
 
             <nav class="nav-links" id="navLinks">
@@ -114,7 +121,9 @@
 
                         <button type="submit"
                                 class="btn btn-primary">
+
                             Logout
+
                         </button>
 
                     </form>
@@ -131,7 +140,9 @@
 
                     <a href="{% url 'accounts:customer_register' %}"
                        class="btn btn-primary">
+
                         Get Started
+
                     </a>
 
                 {% endif %}
@@ -151,7 +162,9 @@
 
                 <div class="alert {{ message.tags }}"
                      role="status">
+
                     {{ message }}
+
                 </div>
 
             {% endfor %}
@@ -177,7 +190,9 @@
 
                 <strong>eGarage</strong>
 
-                <p>Vehicle Service & Maintenance Platform</p>
+                <p>
+                    Vehicle Service & Maintenance Platform
+                </p>
 
             </div>
 
@@ -192,6 +207,8 @@
 
 
     <script src="{% static 'js/main.js' %}"></script>
+
+    {% block extra_scripts %}{% endblock %}
 
 </body>
 

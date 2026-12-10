@@ -1,0 +1,397 @@
+/* =========================================
+   EGARAGE STEP 8 - SERVICE DISCOVERY
+========================================= */
+
+
+/* =========================================
+   SEARCH PAGE LAYOUT
+========================================= */
+
+.discovery-section {
+    padding: 40px 0 65px;
+}
+
+.discovery-layout {
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.search-sidebar {
+    min-width: 0;
+    padding: 22px;
+}
+
+.filter-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.filter-heading h2 {
+    font-size: 20px;
+    margin: 7px 0 0;
+}
+
+.filter-heading .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.reset-link {
+    font-size: 12px;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.search-sidebar .form-group {
+    margin-bottom: 18px;
+}
+
+.search-sidebar .form-control {
+    min-height: 44px;
+}
+
+.filter-actions {
+    margin-top: 22px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.search-results {
+    min-width: 0;
+}
+
+.results-heading {
+    margin-bottom: 20px;
+}
+
+.results-heading h2 {
+    font-size: 27px;
+    margin: 8px 0 5px;
+}
+
+.results-heading p {
+    margin-bottom: 0;
+}
+
+.category-shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 24px;
+}
+
+.category-shortcuts .btn {
+    font-size: 12px;
+    padding: 8px 13px;
+}
+
+.discovery-layout .listing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+/* =========================================
+   GEOLOCATION
+========================================= */
+
+.location-search-panel {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 25px;
+}
+
+.location-search-panel h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.location-search-panel p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.location-search-panel small {
+    display: block;
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.location-search-panel .btn {
+    font-size: 12px;
+    padding: 10px;
+}
+
+.location-feedback {
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+#useSearchLocation:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+
+/* =========================================
+   SERVICE RATING AND DISTANCE
+========================================= */
+
+.service-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    font-size: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.rating-text {
+    color: #a16207;
+    font-weight: 700;
+}
+
+.distance-label {
+    display: inline-block;
+    color: #1d4ed8;
+    background: #eff6ff;
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.garage-name-link {
+    font-weight: 600;
+}
+
+
+/* =========================================
+   LEAFLET MAP
+========================================= */
+
+.garage-map-panel {
+    padding: 20px;
+    margin-bottom: 24px;
+    min-width: 0;
+}
+
+.map-heading {
+    margin-bottom: 15px;
+}
+
+.map-heading h2 {
+    font-size: 20px;
+    margin: 8px 0;
+}
+
+.map-heading p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.garage-map {
+    width: 100%;
+    height: 350px;
+    margin-top: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #e2e8f0;
+    position: relative;
+    z-index: 0;
+}
+
+.garage-map[hidden] {
+    display: none;
+}
+
+.map-status {
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.map-footer {
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.map-empty {
+    text-align: center;
+    border: 1px dashed var(--border);
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 25px 15px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.map-empty p {
+    margin: 0;
+}
+
+.garage-popup {
+    min-width: 150px;
+    line-height: 1.6;
+}
+
+.garage-popup strong {
+    font-size: 14px;
+    color: #172337;
+}
+
+.garage-popup a {
+    display: inline-block;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   PUBLIC GARAGE DETAILS
+========================================= */
+
+.public-garage-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.4fr)
+        minmax(0, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.public-garage-placeholder {
+    border-radius: 10px;
+    margin-bottom: 20px;
+    min-height: 260px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.public-garage-layout .panel h2 {
+    margin-top: 20px;
+}
+
+.public-garage-layout .status-badge {
+    margin-bottom: 10px;
+}
+
+.garage-stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.garage-stat-row:last-child {
+    border-bottom: none;
+}
+
+.garage-stat-row span {
+    color: var(--muted);
+}
+
+.garage-services-heading {
+    margin-top: 40px;
+    margin-bottom: 22px;
+}
+
+.public-garage-layout .garage-map-panel {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .discovery-layout {
+        grid-template-columns:
+            250px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .search-sidebar {
+        padding: 18px;
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .discovery-layout,
+    .public-garage-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .search-sidebar {
+        padding: 25px;
+    }
+
+    .garage-map {
+        height: 320px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .discovery-section {
+        padding: 25px 0 40px;
+    }
+
+    .discovery-layout .listing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-sidebar {
+        padding: 20px;
+    }
+
+    .results-heading h2 {
+        font-size: 23px;
+    }
+
+    .garage-map {
+        height: 270px;
+    }
+
+    .garage-map-panel {
+        padding: 15px;
+    }
+
+    .category-shortcuts {
+        gap: 6px;
+    }
+
+    .category-shortcuts .btn {
+        padding: 7px 10px;
+        font-size: 11px;
+    }
+
+    .garage-stat-row {
+        font-size: 13px;
+    }
+
+    .public-garage-placeholder {
+        min-height: 180px;
+    }
+
+}

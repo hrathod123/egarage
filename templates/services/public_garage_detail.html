@@ -1,0 +1,213 @@
+{% extends "services/discovery_base.html" %}
+
+{% block title %}{{ garage.name }} | eGarage{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+
+        <!-- GARAGE HEADER -->
+
+        <div class="page-heading">
+
+            <div>
+
+                <span class="eyebrow text-primary">
+
+                    EGARAGE SERVICE PARTNER
+
+                </span>
+
+                <h1>{{ garage.name }}</h1>
+
+                <p class="muted">
+
+                    {{ garage.city }},
+                    {{ garage.state }}
+
+                </p>
+
+            </div>
+
+            <a href="{% url 'services:catalog' %}"
+               class="btn btn-secondary">
+
+                Browse Services
+
+            </a>
+
+        </div>
+
+
+        <!-- GARAGE DETAILS -->
+
+        <div class="public-garage-layout">
+
+            <div class="panel">
+
+                {% if garage.image %}
+
+                    <img src="{{ garage.image.url }}"
+                         class="garage-detail-image"
+                         alt="{{ garage.name }}">
+
+                {% else %}
+
+                    <div class="garage-placeholder public-garage-placeholder">
+
+                        <span>{{ garage.name }}</span>
+
+                        <small>eGarage Service Partner</small>
+
+                    </div>
+
+                {% endif %}
+
+                <span class="status-badge">
+
+                    Approved Garage
+
+                </span>
+
+                <h2>About This Garage</h2>
+
+                <p>
+
+                    {{ garage.description|default:"No description available."|linebreaksbr }}
+
+                </p>
+
+
+                <h2>Business Information</h2>
+
+                <dl class="account-details">
+
+                    <dt>Garage Name</dt>
+
+                    <dd>{{ garage.name }}</dd>
+
+                    <dt>Address</dt>
+
+                    <dd>{{ garage.address|linebreaksbr }}</dd>
+
+                    <dt>City</dt>
+
+                    <dd>{{ garage.city }}</dd>
+
+                    <dt>State</dt>
+
+                    <dd>{{ garage.state }}</dd>
+
+                    <dt>Pincode</dt>
+
+                    <dd>{{ garage.pincode }}</dd>
+
+                    <dt>Business Phone</dt>
+
+                    <dd>{{ garage.phone }}</dd>
+
+                    <dt>Business Email</dt>
+
+                    <dd>{{ garage.email|default:"Not provided" }}</dd>
+
+                </dl>
+
+            </div>
+
+
+            <!-- GARAGE STATISTICS -->
+
+            <div class="service-side-panels">
+
+                <div class="panel">
+
+                    <h2>Garage Performance</h2>
+
+                    <div class="garage-stat-row">
+
+                        <span>Average Rating</span>
+
+                        {% if metrics.rating_count %}
+
+                            <strong class="rating-text">
+
+                                ★ {{ metrics.average_rating|floatformat:1 }}/5
+
+                            </strong>
+
+                        {% else %}
+
+                            <strong>Not yet rated</strong>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="garage-stat-row">
+
+                        <span>Visible Reviews</span>
+
+                        <strong>{{ metrics.rating_count }}</strong>
+
+                    </div>
+
+                    <div class="garage-stat-row">
+
+                        <span>Completed Bookings</span>
+
+                        <strong>{{ metrics.popularity }}</strong>
+
+                    </div>
+
+                    <div class="garage-stat-row">
+
+                        <span>Available Services</span>
+
+                        <strong>{{ page_obj.paginator.count }}</strong>
+
+                    </div>
+
+                </div>
+
+
+                {% include "services/garage_map.html" %}
+
+            </div>
+
+        </div>
+
+
+        <!-- AVAILABLE GARAGE SERVICES -->
+
+        <div class="section-heading left-heading garage-services-heading">
+
+            <span class="eyebrow text-primary">
+
+                EXPLORE GARAGE SERVICES
+
+            </span>
+
+            <h2>Available Services at {{ garage.name }}</h2>
+
+            <p class="muted">
+
+                Compare prices, estimated duration
+                and customer ratings.
+
+            </p>
+
+        </div>
+
+
+        {% include "services/service_cards.html" with services=page_obj show_metrics=True %}
+
+        {% include "services/pagination.html" %}
+
+    </div>
+
+</section>
+
+{% endblock %}

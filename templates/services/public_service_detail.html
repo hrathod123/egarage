@@ -1,0 +1,225 @@
+{% extends "services/discovery_base.html" %}
+
+{% block title %}{{ service.name }} | eGarage{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="page-heading">
+
+            <div>
+
+                <span class="eyebrow text-primary">
+                    {{ service.category.name }}
+                </span>
+
+                <h1>{{ service.name }}</h1>
+
+                <p class="muted">
+
+                    {{ service.garage.name }}
+                    · {{ service.garage.city }}
+
+                </p>
+
+            </div>
+
+            <a href="{% url 'services:catalog' %}"
+               class="btn btn-secondary">
+
+                Back to Services
+
+            </a>
+
+        </div>
+
+
+        <div class="service-detail-layout">
+
+            <div class="panel service-information">
+
+                {% if service.image %}
+
+                    <img src="{{ service.image.url }}"
+                         class="service-detail-image"
+                         alt="{{ service.name }}">
+
+                {% else %}
+
+                    <div class="listing-placeholder detail-placeholder">
+
+                        <span>{{ service.category.name }}</span>
+
+                        <strong>eGarage</strong>
+
+                    </div>
+
+                {% endif %}
+
+
+                <h2>About This Service</h2>
+
+                <p>
+                    {{ service.description|linebreaksbr }}
+                </p>
+
+
+                <h2>Service Information</h2>
+
+                <dl class="account-details">
+
+                    <dt>Category</dt>
+
+                    <dd>{{ service.category.name }}</dd>
+
+                    <dt>Vehicle Type</dt>
+
+                    <dd>{{ service.get_vehicle_type_display }}</dd>
+
+                    <dt>Estimated Duration</dt>
+
+                    <dd>{{ service.estimated_duration }} minutes</dd>
+
+                    <dt>Garage</dt>
+
+                    <dd>{{ service.garage.name }}</dd>
+
+                    <dt>Customer Rating</dt>
+
+                    <dd>
+
+                        {% if service.rating_count %}
+
+                            <span class="rating-text">
+
+                                ★ {{ service.average_rating|floatformat:1 }}/5
+
+                                ({{ service.rating_count }} reviews)
+
+                            </span>
+
+                        {% else %}
+
+                            Not yet rated
+
+                        {% endif %}
+
+                    </dd>
+
+                    <dt>Completed Bookings</dt>
+
+                    <dd>{{ service.popularity }}</dd>
+
+                </dl>
+
+            </div>
+
+
+            <div class="service-side-panels">
+
+                <div class="panel service-price-panel">
+
+                    <span class="eyebrow text-primary">
+
+                        SERVICE PRICE
+
+                    </span>
+
+                    <h2 class="detail-price">
+
+                        ₹{{ service.price|floatformat:2 }}
+
+                    </h2>
+
+                    <p class="muted">
+
+                        Estimated time:
+                        {{ service.estimated_duration }} minutes
+
+                    </p>
+
+                    <span class="status-badge">
+
+                        Listed by Approved Garage
+
+                    </span>
+
+                    <p class="coming-note-public">
+
+                        Online booking will be available
+                        in the next development module.
+
+                    </p>
+
+                    {% if not user.is_authenticated %}
+
+                        <a href="{% url 'accounts:customer_register' %}"
+                           class="btn btn-primary btn-full">
+
+                            Create Customer Account
+
+                        </a>
+
+                    {% elif user.role == "customer" %}
+
+                        <a href="{% url 'vehicles:list' %}"
+                           class="btn btn-secondary btn-full">
+
+                            Manage My Vehicles
+
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="panel">
+
+                    <h2>Service Garage</h2>
+
+                    {% if service.garage.image %}
+
+                        <img src="{{ service.garage.image.url }}"
+                             class="service-garage-image"
+                             alt="{{ service.garage.name }}">
+
+                    {% endif %}
+
+                    <h3>{{ service.garage.name }}</h3>
+
+                    <p class="muted">
+
+                        {{ service.garage.address|linebreaksbr }}
+
+                    </p>
+
+                    <p>
+
+                        {{ service.garage.city }},
+                        {{ service.garage.state }}
+                        - {{ service.garage.pincode }}
+
+                    </p>
+
+                    <a href="{% url 'services:garage_detail' service.garage.pk %}"
+                       class="btn btn-primary btn-full">
+
+                        View Garage Details & Location
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

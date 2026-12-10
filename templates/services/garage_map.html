@@ -1,0 +1,91 @@
+<div class="panel garage-map-panel">
+
+    <div class="map-heading">
+
+        <div>
+
+            <span class="eyebrow text-primary">
+                GARAGE LOCATIONS
+            </span>
+
+            <h2>Explore Garages on Map</h2>
+
+            <p class="muted">
+
+                Locations for garages displayed
+                on this page.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    {% if map_markers %}
+
+        <button type="button"
+                class="btn btn-secondary"
+                id="loadGarageMap">
+
+            Load Interactive Map
+
+        </button>
+
+        <p id="garageMapStatus"
+           class="map-status muted"
+           role="status"
+           aria-live="polite">
+
+            Internet connection is required
+            to load OpenStreetMap tiles.
+
+        </p>
+
+        <div id="garageMap"
+             class="garage-map"
+             aria-label="Map of available garages"
+             hidden>
+        </div>
+
+        {{ map_markers|json_script:"garage-map-data" }}
+
+        <p class="map-footer">
+
+            Garage locations are provided by
+            service providers.
+
+            <a href="https://www.openstreetmap.org/fixthemap"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Report a map issue
+
+            </a>
+
+        </p>
+
+        <noscript>
+
+            <p>
+                Enable JavaScript to use the interactive map.
+            </p>
+
+        </noscript>
+
+    {% else %}
+
+        <div class="map-empty">
+
+            <p>
+
+                No garage coordinates are available
+                for these results.
+
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>

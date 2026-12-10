@@ -1,4 +1,4 @@
-<div class="listing-grid">
+<div class="listing-grid discovery-listing-grid">
 
     {% for service in services %}
 
@@ -23,6 +23,7 @@
 
             {% endif %}
 
+
             <div class="listing-content">
 
                 <span class="mini-badge">
@@ -32,13 +33,77 @@
                 <h3>{{ service.name }}</h3>
 
                 <p class="muted">
-                    {{ service.garage.name }}
+
+                    <a href="{% url 'services:garage_detail' service.garage.pk %}"
+                       class="garage-name-link">
+
+                        {{ service.garage.name }}
+
+                    </a>
+
                     · {{ service.garage.city }}
+
                 </p>
+
+
+                {% if show_metrics %}
+
+                    <div class="service-metrics">
+
+                        {% if service.rating_count %}
+
+                            <span class="rating-text">
+
+                                ★ {{ service.average_rating|floatformat:1 }}/5
+
+                                ({{ service.rating_count }})
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="muted">
+                                Not yet rated
+                            </span>
+
+                        {% endif %}
+
+                        <span class="muted">
+
+                            {{ service.popularity }}
+                            completed booking{{ service.popularity|pluralize }}
+
+                        </span>
+
+                        {% if has_search_location %}
+
+                            {% if service.distance_km != None %}
+
+                                <span class="distance-label">
+
+                                    {{ service.distance_km|floatformat:2 }} km away
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="muted">
+                                    Distance unavailable
+                                </span>
+
+                            {% endif %}
+
+                        {% endif %}
+
+                    </div>
+
+                {% endif %}
+
 
                 <p>
                     {{ service.description|truncatewords:20 }}
                 </p>
+
 
                 <div class="listing-meta">
 
@@ -52,9 +117,12 @@
 
                 </div>
 
+
                 <a href="{% url 'services:detail' service.pk %}"
                    class="btn btn-primary btn-full">
+
                     View Service Details
+
                 </a>
 
             </div>
@@ -68,8 +136,15 @@
             <h3>No services available</h3>
 
             <p>
-                Please check another category or visit again later.
+                Try another location, category or price range.
             </p>
+
+            <a href="{% url 'services:catalog' %}"
+               class="btn btn-secondary">
+
+                Explore All Services
+
+            </a>
 
         </div>
 

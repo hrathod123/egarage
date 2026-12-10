@@ -1,0 +1,54 @@
+{% if page_obj.paginator.num_pages > 1 %}
+
+    <nav class="pagination"
+         aria-label="Service results pagination">
+
+        {% if page_obj.has_previous %}
+
+            <a href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page=1"
+               class="btn btn-secondary">
+
+                First
+
+            </a>
+
+            <a href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page_obj.previous_page_number }}"
+               class="btn btn-secondary">
+
+                Previous
+
+            </a>
+
+        {% endif %}
+
+
+        <span>
+
+            Page {{ page_obj.number }}
+
+            of {{ page_obj.paginator.num_pages }}
+
+        </span>
+
+
+        {% if page_obj.has_next %}
+
+            <a href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page_obj.next_page_number }}"
+               class="btn btn-secondary">
+
+                Next
+
+            </a>
+
+            <a href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page_obj.paginator.num_pages }}"
+               class="btn btn-secondary">
+
+                Last
+
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+{% endif %}

@@ -1,6 +1,7 @@
 from django.urls import path
 
 from . import views
+from . import discovery_views
 
 
 app_name = "services"
@@ -8,21 +9,31 @@ app_name = "services"
 
 urlpatterns = [
 
-    # Public service pages
+    # =====================================
+    # PUBLIC SERVICE DISCOVERY
+    # =====================================
 
     path(
         "",
-        views.service_catalog,
+        discovery_views.service_catalog,
         name="catalog"
     ),
 
     path(
         "<int:pk>/",
-        views.service_detail,
+        discovery_views.public_service_detail,
         name="detail"
     ),
 
-    # Provider service management
+    path(
+        "garage/<int:pk>/",
+        discovery_views.public_garage_detail,
+        name="garage_detail"
+    ),
+
+    # =====================================
+    # PROVIDER SERVICE MANAGEMENT
+    # =====================================
 
     path(
         "manage/",
@@ -54,7 +65,9 @@ urlpatterns = [
         name="provider_status"
     ),
 
-    # Admin service category management
+    # =====================================
+    # ADMIN CATEGORY MANAGEMENT
+    # =====================================
 
     path(
         "categories/manage/",
