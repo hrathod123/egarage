@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}Provider Profile | eGarage{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        {% if form %}
+
+            <div class="panel form-panel">
+
+                <span class="eyebrow text-primary">
+                    PROVIDER SETTINGS
+                </span>
+
+                <h1>Edit Provider Profile</h1>
+
+                <p class="muted form-description">
+                    Update your personal information.
+                </p>
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    {% include "accounts/form_fields.html" %}
+
+                    <div class="form-actions">
+
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Save Changes
+                        </button>
+
+                        <a href="{% url 'garages:profile' %}"
+                           class="btn btn-secondary">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        {% else %}
+
+            <div class="page-heading">
+
+                <div>
+
+                    <span class="eyebrow text-primary">
+                        SERVICE PROVIDER ACCOUNT
+                    </span>
+
+                    <h1>My Profile</h1>
+
+                    <p class="muted">
+                        Manage your provider account.
+                    </p>
+
+                </div>
+
+                <a href="{% url 'garages:profile_edit' %}"
+                   class="btn btn-primary">
+                    Edit Profile
+                </a>
+
+            </div>
+
+            <div class="profile-grid">
+
+                <div class="panel profile-summary">
+
+                    <div class="profile-avatar">
+
+                        {{ user.first_name|default:user.username|first|upper }}
+
+                    </div>
+
+                    <h2>
+                        {{ user.get_full_name|default:user.username }}
+                    </h2>
+
+                    <p class="muted">@{{ user.username }}</p>
+
+                    <span class="status-badge">
+                        Service Provider
+                    </span>
+
+                    <div class="profile-stat">
+
+                        <strong>{{ garage_count }}</strong>
+
+                        <span>Registered Garages</span>
+
+                    </div>
+
+                    <div class="profile-stat">
+
+                        <strong>{{ approved_count }}</strong>
+
+                        <span>Approved Garages</span>
+
+                    </div>
+
+                    <a href="{% url 'garages:list' %}"
+                       class="btn btn-primary btn-full">
+                        Manage Garages
+                    </a>
+
+                </div>
+
+                <div class="panel">
+
+                    <h2>Personal Information</h2>
+
+                    <dl class="account-details">
+
+                        <dt>Username</dt>
+                        <dd>{{ user.username }}</dd>
+
+                        <dt>First Name</dt>
+                        <dd>{{ user.first_name|default:"Not provided" }}</dd>
+
+                        <dt>Last Name</dt>
+                        <dd>{{ user.last_name|default:"Not provided" }}</dd>
+
+                        <dt>Email</dt>
+                        <dd>{{ user.email|default:"Not provided" }}</dd>
+
+                        <dt>Phone</dt>
+                        <dd>{{ user.phone|default:"Not provided" }}</dd>
+
+                        <dt>Role</dt>
+                        <dd>{{ user.get_role_display }}</dd>
+
+                        <dt>Member Since</dt>
+                        <dd>{{ user.date_joined|date:"d M Y" }}</dd>
+
+                    </dl>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Garage Approvals | eGarage{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="page-heading">
+
+            <div>
+
+                <span class="eyebrow text-primary">
+                    ADMINISTRATION
+                </span>
+
+                <h1>Garage Approval Management</h1>
+
+                <p class="muted">
+                    Review and manage garage applications.
+                </p>
+
+            </div>
+
+            <a href="{% url 'dashboard:admin' %}"
+               class="btn btn-secondary">
+
+                Admin Dashboard
+
+            </a>
+
+        </div>
+
+        <div class="review-filters">
+
+            {% for value, label in filters %}
+
+                <a href="?status={{ value }}"
+                   class="btn
+                   {% if selected_status == value %}
+                       btn-primary
+                   {% else %}
+                       btn-secondary
+                   {% endif %}">
+
+                    {{ label }}
+
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="panel review-table-wrapper">
+
+            <table class="review-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Garage</th>
+                        <th>Provider</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Registered On</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for garage in garages %}
+
+                        <tr>
+
+                            <td>{{ garage.name }}</td>
+
+                            <td>{{ garage.provider.username }}</td>
+
+                            <td>{{ garage.city }}</td>
+
+                            <td>
+
+                                {% if not garage.is_active %}
+
+                                    <span class="inactive-badge">
+                                        Inactive
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="approval-badge
+                                    {{ garage.approval_status|lower }}">
+
+                                        {{ garage.approval_status }}
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ garage.created_at|date:"d M Y" }}
+                            </td>
+
+                            <td>
+
+                                <a href="{% url 'garages:review_detail' garage.pk %}"
+                                   class="btn btn-primary">
+
+                                    Review
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td colspan="6">
+
+                                No garages found.
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

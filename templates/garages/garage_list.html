@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}My Garages | eGarage{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="page-heading">
+
+            <div>
+                <span class="eyebrow text-primary">
+                    GARAGE MANAGEMENT
+                </span>
+
+                <h1>My Garages</h1>
+
+                <p class="muted">
+                    Register and manage your garages.
+                </p>
+            </div>
+
+            <a href="{% url 'garages:create' %}"
+               class="btn btn-primary">
+                + Register Garage
+            </a>
+
+        </div>
+
+        <div class="garage-grid">
+
+            {% for garage in garages %}
+
+                <article class="garage-card">
+
+                    {% if garage.image %}
+
+                        <img src="{{ garage.image.url }}"
+                             alt="{{ garage.name }}"
+                             class="garage-image"
+                             loading="lazy">
+
+                    {% else %}
+
+                        <div class="garage-placeholder">
+                            <span>eGarage</span>
+                            <small>Service Partner</small>
+                        </div>
+
+                    {% endif %}
+
+                    <div class="garage-card-content">
+
+                        <div class="garage-badges">
+
+                            {% if garage.is_active %}
+
+                                <span class="approval-badge
+                                {{ garage.approval_status|lower }}">
+                                    {{ garage.approval_status }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="inactive-badge">
+                                    Inactive
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                        <h2>{{ garage.name }}</h2>
+
+                        <p class="muted">
+                            {{ garage.city }}, {{ garage.state }}
+                        </p>
+
+                        <p>
+                            {{ garage.description|truncatewords:15 }}
+                        </p>
+
+                        {% if garage.rejection_reason %}
+
+                            <div class="rejection-box">
+
+                                <strong>Rejection Reason</strong>
+
+                                <p>{{ garage.rejection_reason }}</p>
+
+                            </div>
+
+                        {% endif %}
+
+                        <div class="form-actions">
+
+                            <a href="{% url 'garages:detail' garage.pk %}"
+                               class="btn btn-primary">
+                                View Details
+                            </a>
+
+                            <a href="{% url 'garages:update' garage.pk %}"
+                               class="btn btn-secondary">
+                                Edit
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty-state">
+
+                    <h2>No garages registered</h2>
+
+                    <p>
+                        Register your first garage to
+                        start your business on eGarage.
+                    </p>
+
+                    <a href="{% url 'garages:create' %}"
+                       class="btn btn-primary">
+                        Register Your First Garage
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

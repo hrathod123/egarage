@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}Garage Details | eGarage{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="page-heading">
+
+            <div>
+
+                <span class="eyebrow text-primary">
+                    GARAGE DETAILS
+                </span>
+
+                <h1>{{ garage.name }}</h1>
+
+                <p class="muted">
+                    Manage garage information and status.
+                </p>
+
+            </div>
+
+            <a href="{% url 'garages:list' %}"
+               class="btn btn-secondary">
+                Back to My Garages
+            </a>
+
+        </div>
+
+        <div class="dashboard-details">
+
+            {% include "garages/garage_information.html" %}
+
+            <div>
+
+                <div class="panel approval-panel">
+
+                    <h2>Approval Status</h2>
+
+                    <span class="approval-badge
+                    {{ garage.approval_status|lower }}">
+
+                        {{ garage.approval_status }}
+
+                    </span>
+
+                    {% if garage.reviewed_at %}
+
+                        <p class="muted">
+                            Last reviewed:
+                            {{ garage.reviewed_at|date:"d M Y, h:i A" }}
+                        </p>
+
+                    {% endif %}
+
+                    {% if garage.approval_status == "Rejected" %}
+
+                        <div class="rejection-box">
+
+                            <strong>Reason for Rejection</strong>
+
+                            <p>{{ garage.rejection_reason }}</p>
+
+                        </div>
+
+                        <p>
+                            Correct your garage details
+                            to submit a new application.
+                        </p>
+
+                    {% elif garage.is_approved %}
+
+                        <p>
+                            Your garage has been approved.
+                        </p>
+
+                    {% else %}
+
+                        <p>
+                            Your garage requires
+                            administrator approval.
+                        </p>
+
+                    {% endif %}
+
+                    <a href="{% url 'garages:update' garage.pk %}"
+                       class="btn btn-primary">
+                        Edit Garage
+                    </a>
+
+                </div>
+
+                <div class="panel">
+
+                    <h2>Garage Availability</h2>
+
+                    {% if garage.is_active %}
+
+                        <span class="status-badge">Active</span>
+
+                        <p>
+                            Deactivating this garage
+                            hides its service listings.
+                        </p>
+
+                        <form method="post"
+                              action="{% url 'garages:deactivate' garage.pk %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="btn btn-danger">
+                                Deactivate Garage
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <span class="inactive-badge">
+                            Inactive
+                        </span>
+
+                        <p>
+                            Restore the garage to apply
+                            for approval again.
+                        </p>
+
+                        <form method="post"
+                              action="{% url 'garages:restore' garage.pk %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Restore Garage
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

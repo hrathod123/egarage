@@ -6,7 +6,9 @@ from django.conf.urls.static import static
 
 
 admin.site.site_header = "eGarage Administration"
+
 admin.site.site_title = "eGarage Admin"
+
 admin.site.index_title = "Welcome to eGarage Dashboard"
 
 
@@ -35,6 +37,11 @@ urlpatterns = [
     path(
         "vehicles/",
         include("vehicles.urls")
+    ),
+
+    path(
+        "garages/",
+        include("garages.urls")
     ),
 
 ]

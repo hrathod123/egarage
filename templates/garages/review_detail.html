@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Review Garage | eGarage{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="page-heading">
+
+            <div>
+
+                <span class="eyebrow text-primary">
+                    ADMIN GARAGE REVIEW
+                </span>
+
+                <h1>{{ garage.name }}</h1>
+
+                <p class="muted">
+                    Verify garage information before approval.
+                </p>
+
+            </div>
+
+            <a href="{% url 'garages:review_list' %}"
+               class="btn btn-secondary">
+
+                Back to Applications
+
+            </a>
+
+        </div>
+
+        <div class="dashboard-details">
+
+            {% include "garages/garage_information.html" %}
+
+            <div class="panel">
+
+                <h2>Review Application</h2>
+
+                <span class="approval-badge
+                {{ garage.approval_status|lower }}">
+
+                    {{ garage.approval_status }}
+
+                </span>
+
+                {% if garage.reviewed_by %}
+
+                    <p class="muted">
+                        Reviewed by:
+                        {{ garage.reviewed_by.username }}
+                    </p>
+
+                {% endif %}
+
+                {% if garage.reviewed_at %}
+
+                    <p class="muted">
+                        Reviewed on:
+                        {{ garage.reviewed_at|date:"d M Y, h:i A" }}
+                    </p>
+
+                {% endif %}
+
+                {% if garage.rejection_reason %}
+
+                    <div class="rejection-box">
+
+                        <strong>Previous Rejection Reason</strong>
+
+                        <p>{{ garage.rejection_reason }}</p>
+
+                    </div>
+
+                {% endif %}
+
+                {% if garage.is_active %}
+
+                    <form method="post">
+
+                        {% csrf_token %}
+
+                        {{ form.version.errors }}
+
+                        {% include "accounts/form_fields.html" %}
+
+                        <button type="submit"
+                                class="btn btn-primary">
+
+                            Submit Review
+
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <div class="alert warning">
+
+                        This garage is inactive.
+                        The provider must restore it
+                        before approval.
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -10,6 +10,8 @@
 
     <div class="container">
 
+        <!-- Dashboard Header -->
+
         <div class="dashboard-header">
 
             <div>
@@ -33,6 +35,8 @@
         </div>
 
 
+        <!-- Welcome Panel -->
+
         <div class="welcome-panel">
 
             <h2>
@@ -47,6 +51,8 @@
         </div>
 
 
+        <!-- Dashboard Statistics -->
+
         <div class="stats-grid">
 
             {% for label, value, detail in cards %}
@@ -54,7 +60,9 @@
                 <article class="stat-card">
 
                     <p>{{ label }}</p>
+
                     <h2>{{ value }}</h2>
+
                     <span>{{ detail }}</span>
 
                 </article>
@@ -63,6 +71,8 @@
 
         </div>
 
+
+        <!-- Customer Quick Actions -->
 
         {% if user.role == "customer" %}
 
@@ -85,6 +95,7 @@
 
                 </a>
 
+
                 <a href="{% url 'vehicles:list' %}"
                    class="quick-action">
 
@@ -96,6 +107,7 @@
 
                 </a>
 
+
                 <a href="{% url 'accounts:profile' %}"
                    class="quick-action">
 
@@ -106,6 +118,7 @@
                     <p>Manage personal information.</p>
 
                 </a>
+
 
                 <a href="{% url 'core:home' %}#available-services"
                    class="quick-action">
@@ -120,10 +133,107 @@
 
             </div>
 
+
+        <!-- Service Provider Quick Actions -->
+
+        {% elif user.role == "service_provider" %}
+
+            <div class="section-heading left-heading">
+
+                <h2>Quick Actions</h2>
+
+            </div>
+
+            <div class="quick-action-grid">
+
+                <a href="{% url 'garages:create' %}"
+                   class="quick-action">
+
+                    <span class="service-number">01</span>
+
+                    <h3>Register Garage</h3>
+
+                    <p>Register a new service garage.</p>
+
+                </a>
+
+
+                <a href="{% url 'garages:list' %}"
+                   class="quick-action">
+
+                    <span class="service-number">02</span>
+
+                    <h3>My Garages</h3>
+
+                    <p>Manage existing garages.</p>
+
+                </a>
+
+
+                <a href="{% url 'garages:profile' %}"
+                   class="quick-action">
+
+                    <span class="service-number">03</span>
+
+                    <h3>My Profile</h3>
+
+                    <p>Manage personal information.</p>
+
+                </a>
+
+            </div>
+
+
+        <!-- Admin Quick Actions -->
+
+        {% elif user.role == "admin" and user.is_staff %}
+
+            <div class="section-heading left-heading">
+
+                <h2>Quick Actions</h2>
+
+            </div>
+
+            <div class="quick-action-grid">
+
+                <a href="{% url 'admin:index' %}"
+                   class="quick-action">
+
+                    <span class="service-number">01</span>
+
+                    <h3>Administration</h3>
+
+                    <p>Manage platform data and users.</p>
+
+                </a>
+
+
+                {% if perms.garages.change_garage %}
+
+                    <a href="{% url 'garages:review_list' %}"
+                       class="quick-action">
+
+                        <span class="service-number">02</span>
+
+                        <h3>Garage Approvals</h3>
+
+                        <p>Review, approve or reject garages.</p>
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
         {% endif %}
 
 
+        <!-- Dashboard Details -->
+
         <div class="dashboard-details">
+
+
+            <!-- Account Information -->
 
             <div class="panel">
 
@@ -132,29 +242,48 @@
                 <dl class="account-details">
 
                     <dt>Username</dt>
+
                     <dd>{{ user.username }}</dd>
 
+
                     <dt>Full Name</dt>
-                    <dd>{{ user.get_full_name|default:"Not provided" }}</dd>
+
+                    <dd>
+                        {{ user.get_full_name|default:"Not provided" }}
+                    </dd>
+
 
                     <dt>Email</dt>
-                    <dd>{{ user.email|default:"Not provided" }}</dd>
+
+                    <dd>
+                        {{ user.email|default:"Not provided" }}
+                    </dd>
+
 
                     <dt>Phone</dt>
-                    <dd>{{ user.phone|default:"Not provided" }}</dd>
+
+                    <dd>
+                        {{ user.phone|default:"Not provided" }}
+                    </dd>
+
 
                     <dt>Role</dt>
+
                     <dd>{{ user.get_role_display }}</dd>
 
                 </dl>
 
             </div>
 
+
+            <!-- Getting Started Panel -->
+
             <div class="panel">
 
                 <h2>Getting Started</h2>
 
-                {% if user.role == "admin" %}
+
+                {% if user.role == "admin" and user.is_staff %}
 
                     <p class="muted">
 
@@ -170,17 +299,41 @@
 
                     </a>
 
+
+                    {% if perms.garages.change_garage %}
+
+                        <div class="spaced-actions">
+
+                            <a href="{% url 'garages:review_list' %}"
+                               class="btn btn-primary">
+
+                                Manage Garage Approvals
+
+                            </a>
+
+                        </div>
+
+                    {% endif %}
+
+
                 {% elif user.role == "service_provider" %}
 
                     <p class="muted">
 
-                        Your provider account is ready.
-                        Garage and service management
-                        will be available in the next module.
+                        Register your garage and submit
+                        it for administrator approval.
 
                     </p>
 
-                {% else %}
+                    <a href="{% url 'garages:list' %}"
+                       class="btn btn-primary">
+
+                        Manage My Garages
+
+                    </a>
+
+
+                {% elif user.role == "customer" %}
 
                     <p class="muted">
 

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }} | eGarage{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="panel garage-form-panel">
+
+            <span class="eyebrow text-primary">
+                GARAGE REGISTRATION
+            </span>
+
+            <h1>{{ page_title }}</h1>
+
+            <p class="muted form-description">
+                Enter accurate garage and business information.
+            </p>
+
+            {% if garage %}
+
+                <div class="alert warning">
+
+                    Updating garage details requires
+                    fresh admin approval.
+
+                </div>
+
+            {% endif %}
+
+            <form method="post"
+                  enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <div class="location-panel">
+
+                    <h3>Garage Location</h3>
+
+                    <p>
+                        Enter coordinates manually or use
+                        your current device location if
+                        you are at the garage.
+                    </p>
+
+                    <button type="button"
+                            id="detectLocation"
+                            class="btn btn-secondary">
+                        Use My Current Location
+                    </button>
+
+                    <p id="locationMessage"
+                       class="muted"
+                       role="status"
+                       aria-live="polite"></p>
+
+                </div>
+
+                {% include "accounts/form_fields.html" %}
+
+                <div class="form-actions">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        {{ button_text }}
+                    </button>
+
+                    <a href="{% url 'garages:list' %}"
+                       class="btn btn-secondary">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="{% static 'js/garage.js' %}" defer></script>
+
+{% endblock %}

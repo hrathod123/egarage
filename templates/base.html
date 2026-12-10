@@ -20,6 +20,9 @@
     <link rel="stylesheet"
           href="{% static 'css/customer.css' %}">
 
+    <link rel="stylesheet"
+      href="{% static 'css/provider.css' %}">
+
 </head>
 
 <body>
@@ -71,6 +74,26 @@
                         <a href="{% url 'accounts:profile' %}">
                             My Profile
                         </a>
+
+                    {% elif user.role == "service_provider" %}
+
+                        <a href="{% url 'garages:list' %}">
+                            My Garages
+                        </a>
+
+                        <a href="{% url 'garages:profile' %}">
+                            My Profile
+                        </a>
+
+                    {% elif user.role == "admin" and user.is_staff %}
+
+                        {% if perms.garages.change_garage %}
+
+                            <a href="{% url 'garages:review_list' %}">
+                                Garage Approvals
+                            </a>
+
+                        {% endif %}
 
                     {% endif %}
 

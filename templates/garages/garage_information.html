@@ -1,0 +1,75 @@
+<div class="panel">
+
+    {% if garage.image %}
+
+        <img src="{{ garage.image.url }}"
+             alt="{{ garage.name }}"
+             class="garage-detail-image">
+
+    {% endif %}
+
+    <h2>Garage Information</h2>
+
+    <dl class="account-details">
+
+        <dt>Garage Name</dt>
+        <dd>{{ garage.name }}</dd>
+
+        <dt>Owner</dt>
+        <dd>{{ garage.provider.get_full_name|default:garage.provider.username }}</dd>
+
+        <dt>Phone</dt>
+        <dd>{{ garage.phone }}</dd>
+
+        <dt>Email</dt>
+        <dd>{{ garage.email|default:"Not provided" }}</dd>
+
+        <dt>Address</dt>
+        <dd>{{ garage.address|linebreaksbr }}</dd>
+
+        <dt>City</dt>
+        <dd>{{ garage.city }}</dd>
+
+        <dt>State</dt>
+        <dd>{{ garage.state }}</dd>
+
+        <dt>Pincode</dt>
+        <dd>{{ garage.pincode }}</dd>
+
+        <dt>Latitude</dt>
+        <dd>{{ garage.latitude|default_if_none:"Not provided" }}</dd>
+
+        <dt>Longitude</dt>
+        <dd>{{ garage.longitude|default_if_none:"Not provided" }}</dd>
+
+        <dt>Registered On</dt>
+        <dd>{{ garage.created_at|date:"d M Y" }}</dd>
+
+    </dl>
+
+    {% if garage.description %}
+
+        <div class="garage-description">
+
+            <h3>About Garage</h3>
+
+            <p>{{ garage.description|linebreaksbr }}</p>
+
+        </div>
+
+    {% endif %}
+
+    {% if garage.has_coordinates %}
+
+        <a href="https://www.openstreetmap.org/?mlat={{ garage.latitude|floatformat:'6u' }}&amp;mlon={{ garage.longitude|floatformat:'6u' }}#map=17/{{ garage.latitude|floatformat:'6u' }}/{{ garage.longitude|floatformat:'6u' }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-secondary">
+
+            View Location on Map
+
+        </a>
+
+    {% endif %}
+
+</div>

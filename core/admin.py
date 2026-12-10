@@ -25,8 +25,9 @@ class GarageAdmin(admin.ModelAdmin):
         "name",
         "provider",
         "city",
-        "is_approved",
-        "is_active"
+        "approval_status",
+        "is_active",
+        "reviewed_at"
     )
 
     list_filter = (
@@ -41,6 +42,19 @@ class GarageAdmin(admin.ModelAdmin):
         "provider__username"
     )
 
+    actions = None
+
+    def has_add_permission(self, request):
+
+        return False
+
+    def has_change_permission(self, request, obj=None):
+
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+
+        return False
 
 @admin.register(Service)
 class ServiceAdmin(admin.ModelAdmin):
