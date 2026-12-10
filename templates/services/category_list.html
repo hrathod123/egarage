@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Categories | eGarage{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="page-heading">
+
+            <div>
+                <span class="eyebrow text-primary">
+                    ADMINISTRATION
+                </span>
+
+                <h1>Service Categories</h1>
+
+                <p class="muted">
+                    Create and manage service categories.
+                </p>
+            </div>
+
+            <a href="{% url 'services:category_create' %}"
+               class="btn btn-primary">
+                + Add Category
+            </a>
+
+        </div>
+
+        <div class="garage-grid">
+
+            {% for category in categories %}
+
+                <article class="garage-card">
+
+                    {% if category.image %}
+
+                        <img src="{{ category.image.url }}"
+                             alt="{{ category.name }}"
+                             class="garage-image">
+
+                    {% else %}
+
+                        <div class="garage-placeholder">
+                            <span>{{ category.name }}</span>
+                            <small>Service Category</small>
+                        </div>
+
+                    {% endif %}
+
+                    <div class="garage-card-content">
+
+                        {% if category.is_active %}
+
+                            <span class="status-badge">
+                                Active
+                            </span>
+
+                        {% else %}
+
+                            <span class="inactive-badge">
+                                Inactive
+                            </span>
+
+                        {% endif %}
+
+                        <h2>{{ category.name }}</h2>
+
+                        <p class="muted">
+                            {{ category.description|default:"No description provided." }}
+                        </p>
+
+                        <div class="form-actions">
+
+                            <a href="{% url 'services:category_update' category.pk %}"
+                               class="btn btn-secondary">
+                                Edit Category
+                            </a>
+
+                            <form method="post"
+                                  action="{% url 'services:category_status' category.pk %}">
+
+                                {% csrf_token %}
+
+                                {% if category.is_active %}
+
+                                    <button type="submit"
+                                            name="action"
+                                            value="deactivate"
+                                            class="btn btn-danger">
+                                        Deactivate
+                                    </button>
+
+                                {% else %}
+
+                                    <button type="submit"
+                                            name="action"
+                                            value="activate"
+                                            class="btn btn-primary">
+                                        Restore
+                                    </button>
+
+                                {% endif %}
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty-state">
+
+                    <h2>No categories available</h2>
+
+                    <p>Create your first service category.</p>
+
+                    <a href="{% url 'services:category_create' %}"
+                       class="btn btn-primary">
+                        Create Category
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

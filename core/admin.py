@@ -2,7 +2,11 @@ from django.contrib import admin
 
 from vehicles.models import Vehicle
 from garages.models import Garage
-from services.models import ServiceCategory, Service
+
+from services.models import (
+    ServiceCategory,
+    Service
+)
 
 from bookings.models import (
     Booking,
@@ -18,8 +22,30 @@ from communications.models import Message
 from support.models import Dispute
 
 
+# =========================================
+# READ-ONLY ADMIN BASE CLASS
+# =========================================
+
+class ReadOnlyAdmin(admin.ModelAdmin):
+
+    actions = None
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+# =========================================
+# GARAGE ADMIN
+# =========================================
+
 @admin.register(Garage)
-class GarageAdmin(admin.ModelAdmin):
+class GarageAdmin(ReadOnlyAdmin):
 
     list_display = (
         "name",
@@ -42,22 +68,13 @@ class GarageAdmin(admin.ModelAdmin):
         "provider__username"
     )
 
-    actions = None
 
-    def has_add_permission(self, request):
-
-        return False
-
-    def has_change_permission(self, request, obj=None):
-
-        return False
-
-    def has_delete_permission(self, request, obj=None):
-
-        return False
+# =========================================
+# SERVICE ADMIN
+# =========================================
 
 @admin.register(Service)
-class ServiceAdmin(admin.ModelAdmin):
+class ServiceAdmin(ReadOnlyAdmin):
 
     list_display = (
         "name",
@@ -65,6 +82,7 @@ class ServiceAdmin(admin.ModelAdmin):
         "category",
         "vehicle_type",
         "price",
+        "estimated_duration",
         "is_active"
     )
 
@@ -79,6 +97,28 @@ class ServiceAdmin(admin.ModelAdmin):
         "garage__name"
     )
 
+
+# =========================================
+# SERVICE CATEGORY ADMIN
+# =========================================
+
+@admin.register(ServiceCategory)
+class ServiceCategoryAdmin(ReadOnlyAdmin):
+
+    list_display = (
+        "name",
+        "is_active",
+        "created_at"
+    )
+
+    list_filter = ("is_active",)
+
+    search_fields = ("name",)
+
+
+# =========================================
+# VEHICLE ADMIN
+# =========================================
 
 @admin.register(Vehicle)
 class VehicleAdmin(admin.ModelAdmin):
@@ -98,17 +138,9 @@ class VehicleAdmin(admin.ModelAdmin):
     )
 
 
-@admin.register(ServiceCategory)
-class ServiceCategoryAdmin(admin.ModelAdmin):
-
-    list_display = (
-        "name",
-        "is_active",
-        "created_at"
-    )
-
-    search_fields = ("name",)
-
+# =========================================
+# TIME SLOT ADMIN
+# =========================================
 
 @admin.register(TimeSlot)
 class TimeSlotAdmin(admin.ModelAdmin):
@@ -126,17 +158,9 @@ class TimeSlotAdmin(admin.ModelAdmin):
     )
 
 
-class ReadOnlyAdmin(admin.ModelAdmin):
-
-    def has_add_permission(self, request):
-        return False
-
-    def has_change_permission(self, request, obj=None):
-        return False
-
-    def has_delete_permission(self, request, obj=None):
-        return False
-
+# =========================================
+# BOOKING ADMIN
+# =========================================
 
 @admin.register(Booking)
 class BookingAdmin(ReadOnlyAdmin):
@@ -158,6 +182,10 @@ class BookingAdmin(ReadOnlyAdmin):
     )
 
 
+# =========================================
+# PAYMENT ADMIN
+# =========================================
+
 @admin.register(Payment)
 class PaymentAdmin(ReadOnlyAdmin):
 
@@ -175,6 +203,10 @@ class PaymentAdmin(ReadOnlyAdmin):
     )
 
 
+# =========================================
+# REVIEW ADMIN
+# =========================================
+
 @admin.register(Review)
 class ReviewAdmin(ReadOnlyAdmin):
 
@@ -186,6 +218,10 @@ class ReviewAdmin(ReadOnlyAdmin):
         "created_at"
     )
 
+
+# =========================================
+# DISPUTE ADMIN
+# =========================================
 
 @admin.register(Dispute)
 class DisputeAdmin(ReadOnlyAdmin):
@@ -204,11 +240,26 @@ class DisputeAdmin(ReadOnlyAdmin):
     )
 
 
+# =========================================
+# OTHER TRANSACTIONAL MODELS
+# =========================================
+
 admin.site.register(
     ServiceStatusHistory,
     ReadOnlyAdmin
 )
 
-admin.site.register(Invoice, ReadOnlyAdmin)
-admin.site.register(Notification, ReadOnlyAdmin)
-admin.site.register(Message, ReadOnlyAdmin)
+admin.site.register(
+    Invoice,
+    ReadOnlyAdmin
+)
+
+admin.site.register(
+    Notification,
+    ReadOnlyAdmin
+)
+
+admin.site.register(
+    Message,
+    ReadOnlyAdmin
+)

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | eGarage{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="panel garage-form-panel">
+
+            <span class="eyebrow text-primary">
+                SERVICE MANAGEMENT
+            </span>
+
+            <h1>{{ page_title }}</h1>
+
+            <p class="muted form-description">
+                Enter service information, price and duration.
+            </p>
+
+            <div class="alert warning">
+
+                Only approved and active garages and active
+                service categories can be used.
+
+            </div>
+
+            {% if service %}
+
+                <p class="muted form-description">
+
+                    The original garage cannot be changed.
+                    Services with active bookings cannot be edited.
+
+                </p>
+
+            {% endif %}
+
+            <form method="post"
+                  enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                {% include "accounts/form_fields.html" %}
+
+                <div class="form-actions">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        {{ button_text }}
+                    </button>
+
+                    {% if service %}
+
+                        <a href="{% url 'services:provider_detail' service.pk %}"
+                           class="btn btn-secondary">
+                            Cancel
+                        </a>
+
+                    {% else %}
+
+                        <a href="{% url 'services:provider_list' %}"
+                           class="btn btn-secondary">
+                            Cancel
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

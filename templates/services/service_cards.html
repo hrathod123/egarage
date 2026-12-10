@@ -1,0 +1,78 @@
+<div class="listing-grid">
+
+    {% for service in services %}
+
+        <article class="listing-card">
+
+            {% if service.image %}
+
+                <img src="{{ service.image.url }}"
+                     class="listing-image"
+                     alt="{{ service.name }}"
+                     loading="lazy">
+
+            {% else %}
+
+                <div class="listing-placeholder">
+
+                    <span>{{ service.category.name }}</span>
+
+                    <strong>eGarage</strong>
+
+                </div>
+
+            {% endif %}
+
+            <div class="listing-content">
+
+                <span class="mini-badge">
+                    {{ service.get_vehicle_type_display }}
+                </span>
+
+                <h3>{{ service.name }}</h3>
+
+                <p class="muted">
+                    {{ service.garage.name }}
+                    · {{ service.garage.city }}
+                </p>
+
+                <p>
+                    {{ service.description|truncatewords:20 }}
+                </p>
+
+                <div class="listing-meta">
+
+                    <span>
+                        {{ service.estimated_duration }} min
+                    </span>
+
+                    <strong class="listing-price">
+                        ₹{{ service.price|floatformat:2 }}
+                    </strong>
+
+                </div>
+
+                <a href="{% url 'services:detail' service.pk %}"
+                   class="btn btn-primary btn-full">
+                    View Service Details
+                </a>
+
+            </div>
+
+        </article>
+
+    {% empty %}
+
+        <div class="empty-state">
+
+            <h3>No services available</h3>
+
+            <p>
+                Please check another category or visit again later.
+            </p>
+
+        </div>
+
+    {% endfor %}
+
+</div>

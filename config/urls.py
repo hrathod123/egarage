@@ -44,6 +44,11 @@ urlpatterns = [
         include("garages.urls")
     ),
 
+    path(
+        "services/",
+        include("services.urls")
+    ),
+
 ]
 
 

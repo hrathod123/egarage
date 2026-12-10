@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Explore Services | eGarage{% endblock %}
+
+{% block content %}
+
+<section class="catalog-hero">
+
+    <div class="container">
+
+        <span class="eyebrow">
+            VEHICLE SERVICE MARKETPLACE
+        </span>
+
+        <h1>Find the right service for your vehicle.</h1>
+
+        <p>
+            Explore available services from approved garages
+            with transparent pricing and estimated duration.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="review-filters">
+
+            <a href="{% url 'services:catalog' %}"
+               class="btn btn-primary">
+                All Services
+            </a>
+
+            {% for category in categories %}
+
+                <a href="{% url 'core:category' category.pk %}#available-services"
+                   class="btn btn-secondary">
+                    {{ category.name }}
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="page-heading">
+
+            <div>
+
+                <h1>Available Services</h1>
+
+                <p class="muted">
+
+                    {{ page_obj.paginator.count }}
+                    service{{ page_obj.paginator.count|pluralize }} available
+
+                </p>
+
+            </div>
+
+        </div>
+
+        {% include "services/service_cards.html" with services=page_obj %}
+
+        {% if page_obj.paginator.num_pages > 1 %}
+
+            <nav class="pagination" aria-label="Service pages">
+
+                {% if page_obj.has_previous %}
+
+                    <a href="?page={{ page_obj.previous_page_number }}"
+                       class="btn btn-secondary">
+                        Previous
+                    </a>
+
+                {% endif %}
+
+                <span>
+
+                    Page {{ page_obj.number }}
+                    of {{ page_obj.paginator.num_pages }}
+
+                </span>
+
+                {% if page_obj.has_next %}
+
+                    <a href="?page={{ page_obj.next_page_number }}"
+                       class="btn btn-secondary">
+                        Next
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

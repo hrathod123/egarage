@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}My Services | eGarage{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="page-heading">
+
+            <div>
+
+                <span class="eyebrow text-primary">
+                    SERVICE MANAGEMENT
+                </span>
+
+                <h1>My Services</h1>
+
+                <p class="muted">
+                    Manage your garage service listings and prices.
+                </p>
+
+            </div>
+
+            <a href="{% url 'services:provider_create' %}"
+               class="btn btn-primary">
+                + Add Service
+            </a>
+
+        </div>
+
+        <div class="vehicle-summary">
+
+            <div class="panel">
+
+                <span class="muted">Active Services</span>
+
+                <h2>{{ active_count }}</h2>
+
+            </div>
+
+            <div class="panel">
+
+                <span class="muted">Inactive Services</span>
+
+                <h2>{{ inactive_count }}</h2>
+
+            </div>
+
+        </div>
+
+        <div class="listing-grid">
+
+            {% for service in services %}
+
+                <article class="listing-card">
+
+                    {% if service.image %}
+
+                        <img src="{{ service.image.url }}"
+                             alt="{{ service.name }}"
+                             class="listing-image">
+
+                    {% else %}
+
+                        <div class="listing-placeholder">
+
+                            <span>{{ service.category.name }}</span>
+
+                            <strong>eGarage</strong>
+
+                        </div>
+
+                    {% endif %}
+
+                    <div class="listing-content">
+
+                        <div class="garage-badges">
+
+                            {% if service.is_active %}
+
+                                <span class="status-badge">
+                                    Active
+                                </span>
+
+                            {% else %}
+
+                                <span class="inactive-badge">
+                                    Inactive
+                                </span>
+
+                            {% endif %}
+
+                            <span class="mini-badge">
+                                {{ service.get_vehicle_type_display }}
+                            </span>
+
+                        </div>
+
+                        <h3>{{ service.name }}</h3>
+
+                        <p class="muted">
+                            {{ service.garage.name }}
+                            · {{ service.category.name }}
+                        </p>
+
+                        <p>
+                            {{ service.description|truncatewords:20 }}
+                        </p>
+
+                        {% if not service.garage.is_approved or not service.garage.is_active or not service.category.is_active %}
+
+                            <div class="alert warning">
+                                Hidden from public listings because
+                                the garage or category is unavailable.
+                            </div>
+
+                        {% endif %}
+
+                        <div class="listing-meta">
+
+                            <span>
+                                {{ service.estimated_duration }} min
+                            </span>
+
+                            <strong class="listing-price">
+                                ₹{{ service.price|floatformat:2 }}
+                            </strong>
+
+                        </div>
+
+                        <div class="form-actions spaced-actions">
+
+                            <a href="{% url 'services:provider_detail' service.pk %}"
+                               class="btn btn-primary">
+                                View Details
+                            </a>
+
+                            <a href="{% url 'services:provider_update' service.pk %}"
+                               class="btn btn-secondary">
+                                Edit
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty-state">
+
+                    <h2>No services registered</h2>
+
+                    <p>
+                        Add a service to your approved garage.
+                    </p>
+
+                    <a href="{% url 'services:provider_create' %}"
+                       class="btn btn-primary">
+                        Add Your First Service
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

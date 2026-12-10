@@ -1,0 +1,316 @@
+/* =========================================
+   EGARAGE STEP 7 - SERVICE MANAGEMENT
+========================================= */
+
+
+/* =========================================
+   PUBLIC SERVICE CATALOG
+========================================= */
+
+.catalog-hero {
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(251, 146, 60, 0.16),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #101d31,
+            #203754
+        );
+
+    color: #ffffff;
+    padding: 65px 0;
+}
+
+.catalog-hero .eyebrow {
+    color: var(--accent);
+}
+
+.catalog-hero h1 {
+    max-width: 780px;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.catalog-hero p {
+    color: #cbd5e1;
+    max-width: 700px;
+    font-size: 16px;
+}
+
+.catalog-button {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.listing-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.listing-card:hover {
+    transform: translateY(-3px);
+}
+
+.listing-card .listing-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.listing-content .listing-meta {
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+.listing-content .btn-full {
+    margin-top: 20px;
+}
+
+.listing-price {
+    font-variant-numeric: tabular-nums;
+}
+
+.listing-content .garage-badges {
+    margin-bottom: 12px;
+    align-items: center;
+}
+
+
+/* =========================================
+   SERVICE DETAIL PAGE
+========================================= */
+
+.service-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.service-information h2 {
+    margin: 24px 0 15px;
+}
+
+.service-information p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.service-detail-image {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.detail-placeholder {
+    min-height: 270px;
+    border-radius: 12px;
+}
+
+.detail-placeholder strong {
+    font-size: 40px;
+}
+
+.service-side-panels {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.service-price-panel {
+    border-top: 4px solid var(--primary);
+}
+
+.detail-price {
+    font-size: 38px !important;
+    color: var(--primary);
+    margin: 15px 0 !important;
+    font-variant-numeric: tabular-nums;
+}
+
+.service-price-panel .status-badge,
+.service-price-panel .inactive-badge {
+    margin-bottom: 18px;
+}
+
+.public-visibility {
+    color: var(--success);
+    font-size: 14px;
+}
+
+.coming-note-public {
+    background: #f8fafc;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.service-garage-image {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 9px;
+    margin-bottom: 16px;
+}
+
+
+/* =========================================
+   SERVICE AND CATEGORY FORMS
+========================================= */
+
+.form-panel textarea,
+.garage-form-panel textarea {
+    font-family: inherit;
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-panel input[type="file"],
+.garage-form-panel input[type="file"] {
+    border: 1px dashed #94a3b8;
+    background: #f8fafc;
+}
+
+.form-control:disabled {
+    color: #64748b;
+    background: #e9eef4;
+    cursor: not-allowed;
+}
+
+.form-group a {
+    overflow-wrap: anywhere;
+}
+
+.form-group input[type="checkbox"] {
+    accent-color: var(--primary);
+}
+
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.pagination span {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1050px) {
+
+    .nav-inner {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        padding: 15px 0;
+        gap: 15px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links form .btn {
+        width: 100%;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .catalog-hero {
+        padding: 45px 0;
+    }
+
+    .service-detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .service-detail-image {
+        max-height: 300px;
+    }
+
+    .detail-placeholder {
+        min-height: 200px;
+    }
+
+    .service-price-panel {
+        padding: 22px;
+    }
+
+}
+
+
+@media (max-width: 540px) {
+
+    .detail-price {
+        font-size: 30px !important;
+    }
+
+    .service-information {
+        padding: 20px;
+    }
+
+    .service-detail-layout .form-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .service-detail-layout .form-actions .btn {
+        width: 100%;
+    }
+
+    .catalog-button .btn {
+        width: 100%;
+    }
+
+    .pagination {
+        gap: 10px;
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .listing-card:hover {
+        transform: none;
+    }
+
+}

@@ -21,7 +21,10 @@
           href="{% static 'css/customer.css' %}">
 
     <link rel="stylesheet"
-      href="{% static 'css/provider.css' %}">
+          href="{% static 'css/provider.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/services.css' %}">
 
 </head>
 
@@ -31,11 +34,8 @@
 
         <div class="container nav-inner">
 
-            <a class="brand"
-               href="{% url 'core:home' %}">
-
+            <a class="brand" href="{% url 'core:home' %}">
                 e<span>Garage</span>
-
             </a>
 
             <button class="menu-toggle"
@@ -44,9 +44,7 @@
                     aria-label="Toggle navigation"
                     aria-controls="navLinks"
                     aria-expanded="false">
-
                 &#9776;
-
             </button>
 
             <nav class="nav-links" id="navLinks">
@@ -55,7 +53,7 @@
                     Home
                 </a>
 
-                <a href="{% url 'core:home' %}#available-services">
+                <a href="{% url 'services:catalog' %}">
                     Services
                 </a>
 
@@ -81,6 +79,10 @@
                             My Garages
                         </a>
 
+                        <a href="{% url 'services:provider_list' %}">
+                            My Services
+                        </a>
+
                         <a href="{% url 'garages:profile' %}">
                             My Profile
                         </a>
@@ -95,6 +97,14 @@
 
                         {% endif %}
 
+                        {% if perms.services.view_servicecategory and perms.services.add_servicecategory and perms.services.change_servicecategory %}
+
+                            <a href="{% url 'services:category_list' %}">
+                                Categories
+                            </a>
+
+                        {% endif %}
+
                     {% endif %}
 
                     <form method="post"
@@ -104,9 +114,7 @@
 
                         <button type="submit"
                                 class="btn btn-primary">
-
                             Logout
-
                         </button>
 
                     </form>
@@ -121,11 +129,9 @@
                         Login
                     </a>
 
-                    <a class="btn btn-primary"
-                       href="{% url 'accounts:customer_register' %}">
-
+                    <a href="{% url 'accounts:customer_register' %}"
+                       class="btn btn-primary">
                         Get Started
-
                     </a>
 
                 {% endif %}
@@ -145,9 +151,7 @@
 
                 <div class="alert {{ message.tags }}"
                      role="status">
-
                     {{ message }}
-
                 </div>
 
             {% endfor %}
@@ -173,17 +177,13 @@
 
                 <strong>eGarage</strong>
 
-                <p>
-                    Vehicle Service & Maintenance Platform
-                </p>
+                <p>Vehicle Service & Maintenance Platform</p>
 
             </div>
 
             <p>
-
                 &copy; {% now "Y" %} eGarage.
                 All rights reserved.
-
             </p>
 
         </div>
