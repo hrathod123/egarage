@@ -4,7 +4,6 @@
     {{ dashboard_title }} | eGarage
 {% endblock %}
 
-
 {% block content %}
 
 <section class="dashboard-section">
@@ -16,25 +15,19 @@
             <div>
 
                 <span class="eyebrow text-primary">
-
                     {{ user.get_role_display }} ACCOUNT
-
                 </span>
 
                 <h1>{{ dashboard_title }}</h1>
 
                 <p class="muted">
-
                     {{ dashboard_description }}
-
                 </p>
 
             </div>
 
             <span class="status-badge">
-
                 Active Account
-
             </span>
 
         </div>
@@ -43,17 +36,12 @@
         <div class="welcome-panel">
 
             <h2>
-
                 Welcome,
                 {{ user.first_name|default:user.username }}!
-
             </h2>
 
             <p>
-
-                You have successfully logged in
-                to your eGarage account.
-
+                Manage your eGarage account from your dashboard.
             </p>
 
         </div>
@@ -66,9 +54,7 @@
                 <article class="stat-card">
 
                     <p>{{ label }}</p>
-
                     <h2>{{ value }}</h2>
-
                     <span>{{ detail }}</span>
 
                 </article>
@@ -76,6 +62,65 @@
             {% endfor %}
 
         </div>
+
+
+        {% if user.role == "customer" %}
+
+            <div class="section-heading left-heading">
+
+                <h2>Quick Actions</h2>
+
+            </div>
+
+            <div class="quick-action-grid">
+
+                <a href="{% url 'vehicles:create' %}"
+                   class="quick-action">
+
+                    <span class="service-number">01</span>
+
+                    <h3>Add Vehicle</h3>
+
+                    <p>Register a new vehicle.</p>
+
+                </a>
+
+                <a href="{% url 'vehicles:list' %}"
+                   class="quick-action">
+
+                    <span class="service-number">02</span>
+
+                    <h3>My Vehicles</h3>
+
+                    <p>Manage registered vehicles.</p>
+
+                </a>
+
+                <a href="{% url 'accounts:profile' %}"
+                   class="quick-action">
+
+                    <span class="service-number">03</span>
+
+                    <h3>My Profile</h3>
+
+                    <p>Manage personal information.</p>
+
+                </a>
+
+                <a href="{% url 'core:home' %}#available-services"
+                   class="quick-action">
+
+                    <span class="service-number">04</span>
+
+                    <h3>Explore Services</h3>
+
+                    <p>Discover vehicle services.</p>
+
+                </a>
+
+            </div>
+
+        {% endif %}
 
 
         <div class="dashboard-details">
@@ -87,37 +132,23 @@
                 <dl class="account-details">
 
                     <dt>Username</dt>
-
                     <dd>{{ user.username }}</dd>
 
                     <dt>Full Name</dt>
-
-                    <dd>
-                        {{ user.get_full_name|default:"Not provided" }}
-                    </dd>
+                    <dd>{{ user.get_full_name|default:"Not provided" }}</dd>
 
                     <dt>Email</dt>
-
-                    <dd>
-                        {{ user.email|default:"Not provided" }}
-                    </dd>
+                    <dd>{{ user.email|default:"Not provided" }}</dd>
 
                     <dt>Phone</dt>
-
-                    <dd>
-                        {{ user.phone|default:"Not provided" }}
-                    </dd>
+                    <dd>{{ user.phone|default:"Not provided" }}</dd>
 
                     <dt>Role</dt>
-
-                    <dd>
-                        {{ user.get_role_display }}
-                    </dd>
+                    <dd>{{ user.get_role_display }}</dd>
 
                 </dl>
 
             </div>
-
 
             <div class="panel">
 
@@ -143,16 +174,9 @@
 
                     <p class="muted">
 
-                        Your service provider account
-                        is ready.
-
-                    </p>
-
-                    <p>
-
-                        Garage registration and service
-                        management will be available
-                        in the upcoming modules.
+                        Your provider account is ready.
+                        Garage and service management
+                        will be available in the next module.
 
                     </p>
 
@@ -160,18 +184,17 @@
 
                     <p class="muted">
 
-                        Your customer account
-                        is ready.
+                        Start by registering your vehicles
+                        and exploring available services.
 
                     </p>
 
-                    <p>
+                    <a href="{% url 'vehicles:list' %}"
+                       class="btn btn-primary">
 
-                        Vehicle management, garage search
-                        and booking functionality will
-                        be available in the upcoming modules.
+                        Manage My Vehicles
 
-                    </p>
+                    </a>
 
                 {% endif %}
 

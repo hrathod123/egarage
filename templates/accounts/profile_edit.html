@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Edit Profile | eGarage
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="form-panel panel">
+
+            <span class="eyebrow text-primary">
+                ACCOUNT SETTINGS
+            </span>
+
+            <h1>Edit Profile</h1>
+
+            <p class="muted form-description">
+                Update your personal and contact information.
+            </p>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                {% include "accounts/form_fields.html" %}
+
+                <div class="form-actions">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Save Changes
+                    </button>
+
+                    <a href="{% url 'accounts:profile' %}"
+                       class="btn btn-secondary">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

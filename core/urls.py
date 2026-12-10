@@ -13,4 +13,11 @@ urlpatterns = [
         views.home,
         name="home"
     ),
+
+    path(
+        "category/<int:category_id>/",
+        views.home,
+        name="category"
+    ),
+
 ]

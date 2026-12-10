@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}
+    My Vehicles | eGarage
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="page-heading">
+
+            <div>
+
+                <span class="eyebrow text-primary">
+                    VEHICLE MANAGEMENT
+                </span>
+
+                <h1>My Vehicles</h1>
+
+                <p class="muted">
+                    Manage all your registered vehicles.
+                </p>
+
+            </div>
+
+            <a href="{% url 'vehicles:create' %}"
+               class="btn btn-primary">
+
+                + Add Vehicle
+
+            </a>
+
+        </div>
+
+        <div class="vehicle-summary">
+
+            <div class="panel">
+                <span class="muted">Active Vehicles</span>
+                <h2>{{ active_count }}</h2>
+            </div>
+
+            <div class="panel">
+                <span class="muted">Inactive Vehicles</span>
+                <h2>{{ inactive_count }}</h2>
+            </div>
+
+        </div>
+
+        <div class="vehicle-grid">
+
+            {% for vehicle in vehicles %}
+
+                <article class="vehicle-card">
+
+                    <div class="vehicle-card-top">
+
+                        <span class="vehicle-type-label">
+
+                            {{ vehicle.get_vehicle_type_display }}
+
+                        </span>
+
+                        {% if vehicle.is_active %}
+
+                            <span class="status-badge">
+                                Active
+                            </span>
+
+                        {% else %}
+
+                            <span class="inactive-badge">
+                                Inactive
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="vehicle-card-body">
+
+                        <span class="eyebrow text-primary">
+
+                            {{ vehicle.brand }}
+
+                        </span>
+
+                        <h2>{{ vehicle.model_name }}</h2>
+
+                        <div class="number-plate">
+
+                            <span class="plate-country">IND</span>
+
+                            {{ vehicle.registration_number }}
+
+                        </div>
+
+                        <div class="vehicle-specs">
+
+                            <div>
+
+                                <span>Year</span>
+
+                                <strong>
+                                    {{ vehicle.manufacturing_year|default:"—" }}
+                                </strong>
+
+                            </div>
+
+                            <div>
+
+                                <span>Fuel Type</span>
+
+                                <strong>
+                                    {{ vehicle.fuel_type|default:"—" }}
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <a href="{% url 'vehicles:detail' vehicle.pk %}"
+                               class="btn btn-primary">
+
+                                View Details
+
+                            </a>
+
+                            <a href="{% url 'vehicles:update' vehicle.pk %}"
+                               class="btn btn-secondary">
+
+                                Edit
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty-state">
+
+                    <h2>No vehicles registered</h2>
+
+                    <p>
+                        Add your first vehicle to get started.
+                    </p>
+
+                    <a href="{% url 'vehicles:create' %}"
+                       class="btn btn-primary">
+
+                        Add Your First Vehicle
+
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

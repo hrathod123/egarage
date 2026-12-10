@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Vehicle Details | eGarage
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="page-heading">
+
+            <div>
+
+                <span class="eyebrow text-primary">
+                    VEHICLE DETAILS
+                </span>
+
+                <h1>
+                    {{ vehicle.brand }}
+                    {{ vehicle.model_name }}
+                </h1>
+
+                <p class="muted">
+                    Registered vehicle information
+                </p>
+
+            </div>
+
+            <a href="{% url 'vehicles:list' %}"
+               class="btn btn-secondary">
+
+                Back to My Vehicles
+
+            </a>
+
+        </div>
+
+        <div class="dashboard-details">
+
+            <div class="panel">
+
+                <h2>Vehicle Information</h2>
+
+                <dl class="account-details">
+
+                    <dt>Vehicle Type</dt>
+
+                    <dd>
+                        {{ vehicle.get_vehicle_type_display }}
+                    </dd>
+
+                    <dt>Brand</dt>
+                    <dd>{{ vehicle.brand }}</dd>
+
+                    <dt>Model</dt>
+                    <dd>{{ vehicle.model_name }}</dd>
+
+                    <dt>Registration Number</dt>
+                    <dd>{{ vehicle.registration_number }}</dd>
+
+                    <dt>Manufacturing Year</dt>
+
+                    <dd>
+                        {{ vehicle.manufacturing_year|default:"Not provided" }}
+                    </dd>
+
+                    <dt>Fuel Type</dt>
+
+                    <dd>
+                        {{ vehicle.fuel_type|default:"Not provided" }}
+                    </dd>
+
+                    <dt>Registered On</dt>
+
+                    <dd>
+                        {{ vehicle.created_at|date:"d M Y" }}
+                    </dd>
+
+                    <dt>Status</dt>
+
+                    <dd>
+
+                        {% if vehicle.is_active %}
+
+                            <span class="status-badge">
+                                Active
+                            </span>
+
+                        {% else %}
+
+                            <span class="inactive-badge">
+                                Inactive
+                            </span>
+
+                        {% endif %}
+
+                    </dd>
+
+                </dl>
+
+                <div class="form-actions spaced-actions">
+
+                    <a href="{% url 'vehicles:update' vehicle.pk %}"
+                       class="btn btn-primary">
+
+                        Edit Vehicle
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h2>Vehicle Status</h2>
+
+                {% if vehicle.is_active %}
+
+                    <p class="muted">
+
+                        Deactivate this vehicle if you no
+                        longer want to use it for new
+                        service bookings.
+
+                    </p>
+
+                    <p>
+
+                        Existing vehicle and booking
+                        records will be preserved.
+
+                    </p>
+
+                    <form method="post"
+                          action="{% url 'vehicles:deactivate' vehicle.pk %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="btn btn-danger">
+
+                            Deactivate Vehicle
+
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <p class="muted">
+
+                        This vehicle is currently inactive.
+                        Restore it to make it available
+                        for future service bookings.
+
+                    </p>
+
+                    <form method="post"
+                          action="{% url 'vehicles:restore' vehicle.pk %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="btn btn-primary">
+
+                            Restore Vehicle
+
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
