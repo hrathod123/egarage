@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}Book {{ service.name }} | eGarage{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+    <div class="container">
+
+        <div class="page-heading">
+            <div>
+                <span class="eyebrow text-primary">
+                    ONLINE APPOINTMENT
+                </span>
+                <h1>Book Your Service</h1>
+                <p class="muted">
+                    Choose your vehicle, date and available time.
+                </p>
+            </div>
+
+            <a href="{% url 'services:detail' service.pk %}"
+               class="btn btn-secondary">
+                Back to Service
+            </a>
+        </div>
+
+        <div class="appointment-layout">
+
+            <div class="panel">
+
+                <h2>1. Select Appointment Date</h2>
+
+                <form method="get"
+                      id="appointmentDateForm"
+                      action="{% url 'bookings:create' service.pk %}">
+
+                    {{ date_form.non_field_errors }}
+
+                    <div class="form-group">
+
+                        {{ date_form.day.label_tag }}
+
+                        {{ date_form.day }}
+
+                        {{ date_form.day.errors }}
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-secondary">
+                        Check Available Slots
+                    </button>
+
+                </form>
+
+                <hr class="booking-divider">
+
+                <h2>2. Vehicle and Time Slot</h2>
+
+                {% if not has_vehicles %}
+
+                    <div class="booking-note">
+                        You do not have an active vehicle
+                        matching this service type.
+
+                        <a href="{% url 'vehicles:create' %}">
+                            Add a compatible vehicle
+                        </a>
+                    </div>
+
+                {% endif %}
+
+                {% if selected_day and not has_slots %}
+
+                    <div class="booking-note">
+                        No suitable time slots are available
+                        on this date. Please choose another date.
+                    </div>
+
+                {% endif %}
+
+                <form method="post"
+                      id="confirmBookingForm">
+
+                    {% csrf_token %}
+
+                    {{ form.non_field_errors }}
+
+                    {% for hidden in form.hidden_fields %}
+
+                        {{ hidden }}
+
+                        {{ hidden.errors }}
+
+                    {% endfor %}
+
+                    {% for field in form.visible_fields %}
+
+                        <div class="form-group">
+
+                            {{ field.label_tag }}
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <small>{{ field.help_text }}</small>
+                            {% endif %}
+
+                            {{ field.errors }}
+
+                        </div>
+
+                    {% endfor %}
+
+                    <div class="booking-note">
+                        Your appointment will be confirmed
+                        immediately if the selected slot
+                        remains available.
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary btn-full"
+                            {% if not has_slots or not has_vehicles or not selected_day %}disabled{% endif %}>
+
+                        Confirm Booking
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <aside class="panel appointment-summary">
+
+                <span class="eyebrow text-primary">
+                    BOOKING SUMMARY
+                </span>
+
+                {% if service.image %}
+
+                    <img src="{{ service.image.url }}"
+                         alt="{{ service.name }}"
+                         class="booking-service-image">
+
+                {% endif %}
+
+                <h2>{{ service.name }}</h2>
+
+                <p class="muted">
+                    {{ service.garage.name }}
+                    · {{ service.garage.city }}
+                </p>
+
+                <dl class="account-details">
+
+                    <dt>Vehicle Type</dt>
+                    <dd>{{ service.get_vehicle_type_display }}</dd>
+
+                    <dt>Service Duration</dt>
+                    <dd>{{ service.estimated_duration }} minutes</dd>
+
+                    <dt>Appointment Date</dt>
+                    <dd>{{ selected_day|date:"d M Y" }}</dd>
+
+                </dl>
+
+                <hr class="booking-divider">
+
+                <p class="muted">Service Price</p>
+
+                <h2 class="booking-total">
+                    ₹{{ service.price|floatformat:2 }}
+                </h2>
+
+                <p class="muted">
+                    No online payment is collected at this stage.
+                </p>
+
+            </aside>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

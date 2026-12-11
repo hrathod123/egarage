@@ -2,18 +2,12 @@ from django.contrib import admin
 
 from vehicles.models import Vehicle
 from garages.models import Garage
-
-from services.models import (
-    ServiceCategory,
-    Service
-)
-
+from services.models import ServiceCategory, Service
 from bookings.models import (
     Booking,
     TimeSlot,
     ServiceStatusHistory
 )
-
 from payments.models import Payment
 from invoices.models import Invoice
 from reviews.models import Review
@@ -21,10 +15,6 @@ from notifications.models import Notification
 from communications.models import Message
 from support.models import Dispute
 
-
-# =========================================
-# READ-ONLY ADMIN BASE CLASS
-# =========================================
 
 class ReadOnlyAdmin(admin.ModelAdmin):
 
@@ -39,10 +29,6 @@ class ReadOnlyAdmin(admin.ModelAdmin):
     def has_delete_permission(self, request, obj=None):
         return False
 
-
-# =========================================
-# GARAGE ADMIN
-# =========================================
 
 @admin.register(Garage)
 class GarageAdmin(ReadOnlyAdmin):
@@ -69,10 +55,6 @@ class GarageAdmin(ReadOnlyAdmin):
     )
 
 
-# =========================================
-# SERVICE ADMIN
-# =========================================
-
 @admin.register(Service)
 class ServiceAdmin(ReadOnlyAdmin):
 
@@ -98,10 +80,6 @@ class ServiceAdmin(ReadOnlyAdmin):
     )
 
 
-# =========================================
-# SERVICE CATEGORY ADMIN
-# =========================================
-
 @admin.register(ServiceCategory)
 class ServiceCategoryAdmin(ReadOnlyAdmin):
 
@@ -116,19 +94,16 @@ class ServiceCategoryAdmin(ReadOnlyAdmin):
     search_fields = ("name",)
 
 
-# =========================================
-# VEHICLE ADMIN
-# =========================================
-
 @admin.register(Vehicle)
-class VehicleAdmin(admin.ModelAdmin):
+class VehicleAdmin(ReadOnlyAdmin):
 
     list_display = (
         "registration_number",
         "brand",
         "model_name",
         "vehicle_type",
-        "owner"
+        "owner",
+        "is_active"
     )
 
     search_fields = (
@@ -138,12 +113,8 @@ class VehicleAdmin(admin.ModelAdmin):
     )
 
 
-# =========================================
-# TIME SLOT ADMIN
-# =========================================
-
 @admin.register(TimeSlot)
-class TimeSlotAdmin(admin.ModelAdmin):
+class TimeSlotAdmin(ReadOnlyAdmin):
 
     list_display = (
         "garage",
@@ -158,33 +129,32 @@ class TimeSlotAdmin(admin.ModelAdmin):
     )
 
 
-# =========================================
-# BOOKING ADMIN
-# =========================================
-
 @admin.register(Booking)
 class BookingAdmin(ReadOnlyAdmin):
 
     list_display = (
-        "id",
+        "reference",
         "customer",
         "vehicle",
         "service",
+        "slot",
         "booked_price",
-        "status"
+        "status",
+        "created_at"
     )
 
-    list_filter = ("status",)
+    list_filter = (
+        "status",
+        "created_at"
+    )
 
     search_fields = (
         "reference",
-        "customer__username"
+        "customer__username",
+        "vehicle__registration_number",
+        "service_name"
     )
 
-
-# =========================================
-# PAYMENT ADMIN
-# =========================================
 
 @admin.register(Payment)
 class PaymentAdmin(ReadOnlyAdmin):
@@ -203,10 +173,6 @@ class PaymentAdmin(ReadOnlyAdmin):
     )
 
 
-# =========================================
-# REVIEW ADMIN
-# =========================================
-
 @admin.register(Review)
 class ReviewAdmin(ReadOnlyAdmin):
 
@@ -218,10 +184,6 @@ class ReviewAdmin(ReadOnlyAdmin):
         "created_at"
     )
 
-
-# =========================================
-# DISPUTE ADMIN
-# =========================================
 
 @admin.register(Dispute)
 class DisputeAdmin(ReadOnlyAdmin):
@@ -239,10 +201,6 @@ class DisputeAdmin(ReadOnlyAdmin):
         "status"
     )
 
-
-# =========================================
-# OTHER TRANSACTIONAL MODELS
-# =========================================
 
 admin.site.register(
     ServiceStatusHistory,

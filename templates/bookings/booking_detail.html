@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}Booking Details | eGarage{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+    <div class="container">
+
+        <div class="page-heading">
+
+            <div>
+                <span class="eyebrow text-primary">
+                    APPOINTMENT DETAILS
+                </span>
+                <h1>{{ booking.service_name }}</h1>
+                <p class="muted">
+                    View your appointment information.
+                </p>
+            </div>
+
+            <a href="{% url 'bookings:list' %}"
+               class="btn btn-secondary">
+                Back to Bookings
+            </a>
+
+        </div>
+
+        <div class="booking-confirmation-panel">
+
+            <span class="booking-badge {{ booking.status }}">
+                {{ booking.get_status_display }}
+            </span>
+
+            {% if booking.status == "confirmed" %}
+
+                <h2>Appointment Confirmed</h2>
+
+                <p>Your garage appointment is reserved.</p>
+
+            {% else %}
+
+                <h2>{{ booking.get_status_display }}</h2>
+
+            {% endif %}
+
+            <span class="muted">Booking Reference</span>
+
+            <strong class="booking-reference">
+                {{ booking.reference }}
+            </strong>
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    data-copy-reference="{{ booking.reference }}">
+                Copy Reference
+            </button>
+
+            <p id="copyReferenceMessage"
+               role="status"
+               aria-live="polite"></p>
+
+        </div>
+
+        <div class="appointment-layout">
+
+            <div class="panel">
+
+                <h2>Booking Information</h2>
+
+                <dl class="account-details">
+
+                    <dt>Service</dt>
+                    <dd>{{ booking.service_name }}</dd>
+
+                    <dt>Garage</dt>
+                    <dd>{{ booking.service.garage.name }}</dd>
+
+                    <dt>Address</dt>
+                    <dd>{{ booking.service.garage.address|linebreaksbr }}</dd>
+
+                    <dt>Customer</dt>
+                    <dd>
+                        {{ booking.customer.get_full_name|default:booking.customer.username }}
+                    </dd>
+
+                    <dt>Vehicle</dt>
+                    <dd>
+                        {{ booking.vehicle.brand }}
+                        {{ booking.vehicle.model_name }}
+                    </dd>
+
+                    <dt>Registration</dt>
+                    <dd>{{ booking.vehicle.registration_number }}</dd>
+
+                    <dt>Appointment Start</dt>
+                    <dd>
+                        {{ booking.slot.start_time|date:"d M Y, h:i A" }}
+                    </dd>
+
+                    <dt>Appointment End</dt>
+                    <dd>
+                        {{ booking.slot.end_time|date:"d M Y, h:i A" }}
+                    </dd>
+
+                    <dt>Booked On</dt>
+                    <dd>
+                        {{ booking.created_at|date:"d M Y, h:i A" }}
+                    </dd>
+
+                    <dt>Booked Price</dt>
+                    <dd>₹{{ booking.booked_price|floatformat:2 }}</dd>
+
+                </dl>
+
+            </div>
+
+            <div class="service-side-panels">
+
+                <div class="panel">
+
+                    <h2>Appointment Summary</h2>
+
+                    <span class="booking-badge {{ booking.status }}">
+                        {{ booking.get_status_display }}
+                    </span>
+
+                    <h2 class="booking-total">
+                        ₹{{ booking.booked_price|floatformat:2 }}
+                    </h2>
+
+                    <p class="muted">
+                        This is the price recorded at booking time.
+                    </p>
+
+                </div>
+
+                {% if can_cancel %}
+
+                    <div class="panel cancellation-panel">
+
+                        <h2>Cancel Appointment</h2>
+
+                        <p class="muted">
+                            You can cancel before the appointment begins.
+                        </p>
+
+                        <form method="post"
+                              data-confirm="Are you sure you want to cancel this appointment?"
+                              action="{% url 'bookings:cancel' booking.pk %}">
+
+                            {% csrf_token %}
+
+                            <div class="form-group">
+
+                                {{ cancel_form.reason.label_tag }}
+
+                                {{ cancel_form.reason }}
+
+                            </div>
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-full">
+                                Cancel Booking
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <div class="panel booking-history-panel">
+
+            <h2>Booking History</h2>
+
+            <div class="history-event">
+
+                <strong>Booking created</strong>
+
+                <p>
+                    {{ booking.created_at|date:"d M Y, h:i A" }}
+                </p>
+
+            </div>
+
+            {% for item in history %}
+
+                <div class="history-event">
+
+                    <strong>
+                        {{ item.old_status|title }}
+                        → {{ item.new_status|title }}
+                    </strong>
+
+                    <p>{{ item.remarks|default:"Status updated." }}</p>
+
+                    <small>
+                        {{ item.created_at|date:"d M Y, h:i A" }}
+                    </small>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

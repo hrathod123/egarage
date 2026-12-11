@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}My Notifications | eGarage{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+    <div class="container">
+
+        <div class="page-heading">
+            <div>
+                <span class="eyebrow text-primary">
+                    NOTIFICATION CENTER
+                </span>
+                <h1>My Notifications</h1>
+                <p class="muted">
+                    {{ unread_count }} unread notification{{ unread_count|pluralize }}
+                </p>
+            </div>
+
+            {% if unread_count %}
+
+                <form method="post"
+                      action="{% url 'notifications:mark_all_read' %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="btn btn-secondary">
+                        Mark All as Read
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+        <div class="notification-list">
+
+            {% for notification in page_obj %}
+
+                <article class="panel notification-card {% if not notification.is_read %}unread{% endif %}">
+
+                    <div class="notification-content">
+
+                        <span class="eyebrow text-primary">
+                            {{ notification.get_notification_type_display }}
+                        </span>
+
+                        <h3>{{ notification.title }}</h3>
+
+                        <p>{{ notification.message }}</p>
+
+                        <small class="muted">
+                            {{ notification.created_at|date:"d M Y, h:i A" }}
+                        </small>
+
+                        {% if notification.booking_id %}
+
+                            <div class="spaced-actions">
+
+                                <a href="{% url 'bookings:detail' notification.booking_id %}">
+                                    View Appointment
+                                </a>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    {% if not notification.is_read %}
+
+                        <form method="post"
+                              action="{% url 'notifications:mark_read' notification.pk %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="btn btn-secondary">
+                                Mark as Read
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty-state">
+                    <h2>No notifications yet</h2>
+                    <p>Your booking updates will appear here.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% if page_obj.paginator.num_pages > 1 %}
+
+            <nav class="pagination">
+
+                {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}"
+                       class="btn btn-secondary">
+                        Previous
+                    </a>
+                {% endif %}
+
+                <span>
+                    Page {{ page_obj.number }}
+                    of {{ page_obj.paginator.num_pages }}
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}"
+                       class="btn btn-secondary">
+                        Next
+                    </a>
+                {% endif %}
+
+            </nav>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,325 @@
+/* =========================================
+   EGARAGE STEP 9 - APPOINTMENT SYSTEM
+========================================= */
+
+.appointment-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.appointment-layout h2 {
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.appointment-summary {
+    border-top: 4px solid var(--primary);
+}
+
+.booking-note {
+    padding: 15px;
+    background: #f8fafc;
+    border: 1px solid #dbe3ed;
+    border-radius: 8px;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 16px 0;
+}
+
+.booking-divider {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+}
+
+.booking-service-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 18px 0;
+}
+
+.booking-total {
+    font-size: 35px !important;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 12px 0 !important;
+    font-variant-numeric: tabular-nums;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+
+/* BOOKING CARDS */
+
+.booking-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.booking-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-wrap: anywhere;
+}
+
+.booking-card h2 {
+    font-size: 20px;
+    margin: 8px 0;
+}
+
+.booking-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.booking-card-header small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.booking-card .btn-full {
+    margin-top: auto;
+}
+
+
+/* BOOKING STATUS */
+
+.booking-badge {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 7px 13px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    background: #e2e8f0;
+}
+
+.booking-badge.confirmed {
+    color: #1d4ed8;
+    background: #dbeafe;
+}
+
+.booking-badge.in_progress {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.booking-badge.completed {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.booking-badge.cancelled {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+
+/* CONFIRMATION */
+
+.booking-confirmation-panel {
+    padding: 32px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+}
+
+.booking-confirmation-panel h2 {
+    margin: 15px 0 8px;
+    font-size: clamp(24px, 4vw, 32px);
+    color: var(--navy);
+}
+
+.booking-confirmation-panel p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.booking-reference {
+    display: block;
+    background: #f1f5f9;
+    padding: 15px;
+    margin: 12px auto 18px;
+    max-width: 500px;
+    border-radius: 7px;
+    font-family: monospace;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+#copyReferenceMessage {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+
+/* CANCELLATION AND HISTORY */
+
+.cancellation-panel {
+    border-top: 3px solid #b91c1c;
+}
+
+.cancellation-panel textarea {
+    resize: vertical;
+    font-family: inherit;
+}
+
+.booking-history-panel {
+    margin-top: 25px;
+}
+
+.history-event {
+    border-left: 3px solid #cbd5e1;
+    padding: 12px 18px;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.history-event p,
+.history-event small {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+
+/* NOTIFICATIONS */
+
+.notification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.notification-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-left: 4px solid #cbd5e1;
+}
+
+.notification-card.unread {
+    border-left-color: var(--primary);
+}
+
+.notification-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.notification-content h3 {
+    font-size: 18px;
+    margin: 8px 0;
+}
+
+.notification-content p {
+    margin-bottom: 10px;
+}
+
+.notification-card form {
+    flex-shrink: 0;
+}
+
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 1350px) {
+
+    .nav-inner {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        padding: 15px 0;
+        gap: 12px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links form .btn {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 992px) {
+
+    .booking-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .booking-table {
+        min-width: 740px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .appointment-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .notification-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .booking-confirmation-panel {
+        padding: 24px 16px;
+    }
+
+}
+
+@media (max-width: 540px) {
+
+    .booking-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .appointment-layout .panel {
+        padding: 20px;
+    }
+
+    .booking-total {
+        font-size: 29px !important;
+    }
+
+    .booking-reference {
+        font-size: 12px;
+    }
+
+    .notification-card form,
+    .notification-card form .btn {
+        width: 100%;
+    }
+
+}

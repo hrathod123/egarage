@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | eGarage{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+    <div class="container">
+
+        <div class="page-heading">
+            <div>
+                <span class="eyebrow text-primary">
+                    APPOINTMENT MANAGEMENT
+                </span>
+                <h1>{{ page_title }}</h1>
+                <p class="muted">
+                    View appointments and booking status.
+                </p>
+            </div>
+
+            {% if user.role == "customer" %}
+                <a href="{% url 'services:catalog' %}"
+                   class="btn btn-primary">
+                    Book New Service
+                </a>
+            {% elif user.role == "service_provider" %}
+                <a href="{% url 'bookings:slot_list' %}"
+                   class="btn btn-primary">
+                    Manage Time Slots
+                </a>
+            {% endif %}
+
+        </div>
+
+        <div class="review-filters">
+
+            <a href="{% url 'bookings:list' %}"
+               class="btn {% if not selected_status %}btn-primary{% else %}btn-secondary{% endif %}">
+                All Bookings
+            </a>
+
+            {% for value, label in statuses %}
+
+                <a href="?status={{ value }}"
+                   class="btn {% if selected_status == value %}btn-primary{% else %}btn-secondary{% endif %}">
+                    {{ label }}
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="booking-grid">
+
+            {% for booking in page_obj %}
+
+                <article class="panel booking-card">
+
+                    <div class="booking-card-header">
+
+                        <span class="booking-badge {{ booking.status }}">
+                            {{ booking.get_status_display }}
+                        </span>
+
+                        <small>
+                            #{{ booking.reference|stringformat:"s"|slice:":8" }}
+                        </small>
+
+                    </div>
+
+                    <h2>{{ booking.service_name }}</h2>
+
+                    <p class="muted">
+                        {{ booking.service.garage.name }}
+                    </p>
+
+                    <dl class="account-details">
+
+                        {% if user.role != "customer" %}
+
+                            <dt>Customer</dt>
+
+                            <dd>
+                                {{ booking.customer.get_full_name|default:booking.customer.username }}
+                            </dd>
+
+                        {% endif %}
+
+                        <dt>Vehicle</dt>
+
+                        <dd>
+                            {{ booking.vehicle.brand }}
+                            {{ booking.vehicle.model_name }}
+                        </dd>
+
+                        <dt>Date</dt>
+                        <dd>{{ booking.slot.start_time|date:"d M Y" }}</dd>
+
+                        <dt>Time</dt>
+                        <dd>
+                            {{ booking.slot.start_time|date:"h:i A" }}
+                        </dd>
+
+                        <dt>Booked Price</dt>
+                        <dd>₹{{ booking.booked_price|floatformat:2 }}</dd>
+
+                    </dl>
+
+                    <a href="{% url 'bookings:detail' booking.pk %}"
+                       class="btn btn-primary btn-full">
+                        View Booking
+                    </a>
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty-state">
+
+                    <h2>No bookings found</h2>
+
+                    <p>
+                        Your matching appointment records
+                        will appear here.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% if page_obj.paginator.num_pages > 1 %}
+
+            <nav class="pagination">
+
+                {% if page_obj.has_previous %}
+                    <a href="?status={{ selected_status }}&amp;page={{ page_obj.previous_page_number }}"
+                       class="btn btn-secondary">
+                        Previous
+                    </a>
+                {% endif %}
+
+                <span>
+                    Page {{ page_obj.number }}
+                    of {{ page_obj.paginator.num_pages }}
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a href="?status={{ selected_status }}&amp;page={{ page_obj.next_page_number }}"
+                       class="btn btn-secondary">
+                        Next
+                    </a>
+                {% endif %}
+
+            </nav>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,8 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}
-    eGarage | Professional Vehicle Care
-{% endblock %}
+{% block title %}eGarage | Professional Vehicle Care{% endblock %}
 
 {% block content %}
 
@@ -12,26 +10,20 @@
 
         <div class="hero-content">
 
-            <span class="eyebrow">
-                SMART VEHICLE CARE
-            </span>
+            <span class="eyebrow">SMART VEHICLE CARE</span>
 
-            <h1>
-                Expert care.<br>
-                Every journey.
-            </h1>
+            <h1>Expert care.<br>Every journey.</h1>
 
             <p>
-                Discover professional garages, explore vehicle
-                services and manage your vehicle maintenance
-                in one place.
+                Discover professional garages, compare vehicle
+                services and book convenient appointments.
             </p>
 
             <div class="hero-actions">
 
                 <a href="{% url 'services:catalog' %}"
                    class="btn btn-primary">
-                    Explore Services
+                    Explore & Book Services
                 </a>
 
                 {% if not user.is_authenticated %}
@@ -62,7 +54,7 @@
             <div class="hero-trust">
                 <span>Approved Garages</span>
                 <span>Transparent Pricing</span>
-                <span>Convenient Service</span>
+                <span>Instant Booking Confirmation</span>
             </div>
 
         </div>
@@ -87,20 +79,21 @@
                 <span>02</span>
                 <div>
                     <strong>Explore services</strong>
-                    <p>Discover approved service providers.</p>
+                    <p>Find approved nearby garages.</p>
                 </div>
             </div>
 
             <div class="hero-step">
                 <span>03</span>
                 <div>
-                    <strong>Book, track and drive</strong>
-                    <p>Your complete service journey.</p>
+                    <strong>Book your appointment</strong>
+                    <p>Select an available date and time.</p>
                 </div>
             </div>
 
             <p class="coming-note">
-                Online booking and tracking are coming soon.
+                Online booking is available.
+                Live service tracking is coming soon.
             </p>
 
         </div>
@@ -108,7 +101,6 @@
     </div>
 
 </section>
-
 
 <section class="section" id="categories">
 
@@ -133,10 +125,7 @@
             {% for category in categories %}
 
                 <a href="{% url 'core:category' category.pk %}#available-services"
-                   class="service-card category-card
-                   {% if selected_category.pk == category.pk %}
-                       selected-category
-                   {% endif %}">
+                   class="service-card category-card {% if selected_category.pk == category.pk %}selected-category{% endif %}">
 
                     {% if category.image %}
 
@@ -155,15 +144,11 @@
 
                     <h3>{{ category.name }}</h3>
 
-                    <p>
-                        {{ category.description|truncatewords:15 }}
-                    </p>
+                    <p>{{ category.description|truncatewords:15 }}</p>
 
                     <span class="category-count">
-
                         {{ category.service_count }}
                         service{{ category.service_count|pluralize }}
-
                     </span>
 
                 </a>
@@ -172,7 +157,7 @@
 
                 <div class="empty-state">
                     <h3>No categories available</h3>
-                    <p>Service categories will appear once added.</p>
+                    <p>Categories will appear once added.</p>
                 </div>
 
             {% endfor %}
@@ -182,7 +167,6 @@
     </div>
 
 </section>
-
 
 <section class="section available-section"
          id="available-services">
@@ -219,9 +203,9 @@
 
         <div class="catalog-button">
 
-            <a href="{% url 'services:catalog' %}"
+            <a href="{% url 'services:catalog' %}{% if selected_category %}?category={{ selected_category.pk }}{% endif %}"
                class="btn btn-primary">
-                Browse All Services
+                Browse All Matching Services
             </a>
 
         </div>
@@ -230,16 +214,13 @@
 
 </section>
 
-
 <section class="section">
 
     <div class="container">
 
         <div class="section-heading">
 
-            <span class="eyebrow text-primary">
-                WHY EGARAGE
-            </span>
+            <span class="eyebrow text-primary">WHY EGARAGE</span>
 
             <h2>Vehicle care made simple</h2>
 
@@ -248,55 +229,27 @@
         <div class="service-grid">
 
             <article class="service-card">
-
                 <span class="service-number">01</span>
-
                 <h3>Approved Garages</h3>
-
-                <p>
-                    Explore garages approved by
-                    our platform administrator.
-                </p>
-
+                <p>Explore administrator-approved garages.</p>
             </article>
 
             <article class="service-card">
-
                 <span class="service-number">02</span>
-
                 <h3>Transparent Pricing</h3>
-
-                <p>
-                    View service prices before
-                    making a booking.
-                </p>
-
+                <p>View service prices before booking.</p>
             </article>
 
             <article class="service-card">
-
                 <span class="service-number">03</span>
-
                 <h3>Vehicle Management</h3>
-
-                <p>
-                    Keep all your vehicle details
-                    organized in one account.
-                </p>
-
+                <p>Manage your vehicle information in one account.</p>
             </article>
 
             <article class="service-card">
-
                 <span class="service-number">04</span>
-
-                <h3>Simple Experience</h3>
-
-                <p>
-                    Access your account from
-                    desktop, tablet or mobile.
-                </p>
-
+                <h3>Convenient Appointments</h3>
+                <p>Book an available appointment online.</p>
             </article>
 
         </div>
@@ -305,7 +258,6 @@
 
 </section>
 
-
 <section class="section">
 
     <div class="container">
@@ -313,11 +265,8 @@
         <div class="cta-panel">
 
             <div>
-
                 <h2>Ready to get started?</h2>
-
                 <p>Manage your vehicle care with eGarage.</p>
-
             </div>
 
             {% if user.is_authenticated %}

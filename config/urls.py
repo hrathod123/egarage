@@ -1,52 +1,35 @@
 from django.contrib import admin
 from django.urls import path, include
-
 from django.conf import settings
 from django.conf.urls.static import static
 
 
 admin.site.site_header = "eGarage Administration"
-
 admin.site.site_title = "eGarage Admin"
-
 admin.site.index_title = "Welcome to eGarage Dashboard"
 
 
 urlpatterns = [
 
-    path(
-        "admin/",
-        admin.site.urls
-    ),
+    path("admin/", admin.site.urls),
+
+    path("", include("core.urls")),
+
+    path("accounts/", include("accounts.urls")),
+
+    path("dashboard/", include("dashboard.urls")),
+
+    path("vehicles/", include("vehicles.urls")),
+
+    path("garages/", include("garages.urls")),
+
+    path("services/", include("services.urls")),
+
+    path("bookings/", include("bookings.urls")),
 
     path(
-        "",
-        include("core.urls")
-    ),
-
-    path(
-        "accounts/",
-        include("accounts.urls")
-    ),
-
-    path(
-        "dashboard/",
-        include("dashboard.urls")
-    ),
-
-    path(
-        "vehicles/",
-        include("vehicles.urls")
-    ),
-
-    path(
-        "garages/",
-        include("garages.urls")
-    ),
-
-    path(
-        "services/",
-        include("services.urls")
+        "notifications/",
+        include("notifications.urls")
     ),
 
 ]

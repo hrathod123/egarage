@@ -1,19 +1,15 @@
 {% extends "base.html" %}
 
-{% block title %}
-    {{ dashboard_title }} | eGarage
-{% endblock %}
+{% block title %}{{ dashboard_title }} | eGarage{% endblock %}
 
 {% block content %}
 
 <section class="dashboard-section">
-
     <div class="container">
 
         <div class="dashboard-header">
 
             <div>
-
                 <span class="eyebrow text-primary">
                     {{ user.get_role_display }} ACCOUNT
                 </span>
@@ -21,7 +17,6 @@
                 <h1>{{ dashboard_title }}</h1>
 
                 <p class="muted">{{ dashboard_description }}</p>
-
             </div>
 
             <span class="status-badge">
@@ -30,118 +25,121 @@
 
         </div>
 
-
         <div class="welcome-panel">
 
             <h2>
-                Welcome,
-                {{ user.first_name|default:user.username }}!
+                Welcome, {{ user.first_name|default:user.username }}!
             </h2>
 
-            <p>
-                Manage your eGarage account from your dashboard.
-            </p>
+            <p>Manage your eGarage account from your dashboard.</p>
 
         </div>
-
 
         <div class="stats-grid">
 
             {% for label, value, detail in cards %}
 
                 <article class="stat-card">
-
                     <p>{{ label }}</p>
                     <h2>{{ value }}</h2>
                     <span>{{ detail }}</span>
-
                 </article>
 
             {% endfor %}
 
         </div>
 
-
         <div class="section-heading left-heading">
             <h2>Quick Actions</h2>
         </div>
-
 
         <div class="quick-action-grid">
 
             {% if user.role == "customer" %}
 
-                <a href="{% url 'vehicles:create' %}"
-                   class="quick-action">
+                <a href="{% url 'vehicles:create' %}" class="quick-action">
                     <span class="service-number">01</span>
                     <h3>Add Vehicle</h3>
                     <p>Register a new vehicle.</p>
                 </a>
 
-                <a href="{% url 'vehicles:list' %}"
-                   class="quick-action">
+                <a href="{% url 'vehicles:list' %}" class="quick-action">
                     <span class="service-number">02</span>
                     <h3>My Vehicles</h3>
                     <p>Manage registered vehicles.</p>
                 </a>
 
-                <a href="{% url 'accounts:profile' %}"
-                   class="quick-action">
+                <a href="{% url 'accounts:profile' %}" class="quick-action">
                     <span class="service-number">03</span>
                     <h3>My Profile</h3>
                     <p>Manage personal information.</p>
                 </a>
 
-                <a href="{% url 'services:catalog' %}"
-                   class="quick-action">
+                <a href="{% url 'services:catalog' %}" class="quick-action">
                     <span class="service-number">04</span>
-                    <h3>Explore Services</h3>
-                    <p>Discover vehicle services.</p>
+                    <h3>Book a Service</h3>
+                    <p>Find a service and schedule an appointment.</p>
                 </a>
 
+                <a href="{% url 'bookings:list' %}" class="quick-action">
+                    <span class="service-number">05</span>
+                    <h3>My Bookings</h3>
+                    <p>View and manage your appointments.</p>
+                </a>
 
             {% elif user.role == "service_provider" %}
 
-                <a href="{% url 'garages:create' %}"
-                   class="quick-action">
+                <a href="{% url 'garages:create' %}" class="quick-action">
                     <span class="service-number">01</span>
                     <h3>Register Garage</h3>
-                    <p>Register a new service garage.</p>
+                    <p>Register a new garage.</p>
                 </a>
 
-                <a href="{% url 'garages:list' %}"
-                   class="quick-action">
+                <a href="{% url 'garages:list' %}" class="quick-action">
                     <span class="service-number">02</span>
                     <h3>My Garages</h3>
-                    <p>Manage existing garages.</p>
+                    <p>Manage registered garages.</p>
                 </a>
 
-                <a href="{% url 'garages:profile' %}"
-                   class="quick-action">
+                <a href="{% url 'garages:profile' %}" class="quick-action">
                     <span class="service-number">03</span>
                     <h3>My Profile</h3>
                     <p>Manage personal information.</p>
                 </a>
 
-                <a href="{% url 'services:provider_create' %}"
-                   class="quick-action">
+                <a href="{% url 'services:provider_create' %}" class="quick-action">
                     <span class="service-number">04</span>
                     <h3>Add Service</h3>
-                    <p>Publish a new vehicle service.</p>
+                    <p>Publish new services.</p>
                 </a>
 
-                <a href="{% url 'services:provider_list' %}"
-                   class="quick-action">
+                <a href="{% url 'services:provider_list' %}" class="quick-action">
                     <span class="service-number">05</span>
                     <h3>My Services</h3>
                     <p>Manage services and pricing.</p>
                 </a>
 
+                <a href="{% url 'bookings:slot_create' %}" class="quick-action">
+                    <span class="service-number">06</span>
+                    <h3>Create Time Slot</h3>
+                    <p>Set new appointment availability.</p>
+                </a>
+
+                <a href="{% url 'bookings:slot_list' %}" class="quick-action">
+                    <span class="service-number">07</span>
+                    <h3>Manage Time Slots</h3>
+                    <p>View garage availability.</p>
+                </a>
+
+                <a href="{% url 'bookings:list' %}" class="quick-action">
+                    <span class="service-number">08</span>
+                    <h3>Customer Appointments</h3>
+                    <p>Monitor and manage bookings.</p>
+                </a>
 
             {% elif user.role == "admin" and user.is_staff %}
 
-                <a href="{% url 'admin:index' %}"
-                   class="quick-action">
+                <a href="{% url 'admin:index' %}" class="quick-action">
                     <span class="service-number">01</span>
                     <h3>Administration</h3>
                     <p>Manage platform data and users.</p>
@@ -149,37 +147,49 @@
 
                 {% if perms.garages.change_garage %}
 
-                    <a href="{% url 'garages:review_list' %}"
-                       class="quick-action">
+                    <a href="{% url 'garages:review_list' %}" class="quick-action">
                         <span class="service-number">02</span>
                         <h3>Garage Approvals</h3>
-                        <p>Review and approve garage applications.</p>
+                        <p>Review garage applications.</p>
                     </a>
 
                 {% endif %}
 
                 {% if perms.services.view_servicecategory and perms.services.add_servicecategory and perms.services.change_servicecategory %}
 
-                    <a href="{% url 'services:category_list' %}"
-                       class="quick-action">
+                    <a href="{% url 'services:category_list' %}" class="quick-action">
                         <span class="service-number">03</span>
                         <h3>Service Categories</h3>
-                        <p>Manage vehicle service categories.</p>
+                        <p>Manage service categories.</p>
                     </a>
 
                 {% endif %}
 
-                <a href="{% url 'services:catalog' %}"
-                   class="quick-action">
+                <a href="{% url 'services:catalog' %}" class="quick-action">
                     <span class="service-number">04</span>
                     <h3>Public Services</h3>
                     <p>View available service listings.</p>
                 </a>
 
+                {% if perms.bookings.view_booking %}
+
+                    <a href="{% url 'bookings:list' %}" class="quick-action">
+                        <span class="service-number">05</span>
+                        <h3>Booking Monitoring</h3>
+                        <p>Monitor platform appointments.</p>
+                    </a>
+
+                {% endif %}
+
             {% endif %}
 
-        </div>
+            <a href="{% url 'notifications:list' %}" class="quick-action">
+                <span class="service-number">N</span>
+                <h3>Notifications</h3>
+                <p>View important account and booking updates.</p>
+            </a>
 
+        </div>
 
         <div class="dashboard-details">
 
@@ -193,9 +203,7 @@
                     <dd>{{ user.username }}</dd>
 
                     <dt>Full Name</dt>
-                    <dd>
-                        {{ user.get_full_name|default:"Not provided" }}
-                    </dd>
+                    <dd>{{ user.get_full_name|default:"Not provided" }}</dd>
 
                     <dt>Email</dt>
                     <dd>{{ user.email|default:"Not provided" }}</dd>
@@ -210,90 +218,72 @@
 
             </div>
 
-
             <div class="panel">
 
                 <h2>Getting Started</h2>
 
-                {% if user.role == "admin" and user.is_staff %}
+                {% if user.role == "customer" %}
 
                     <p class="muted">
-                        Manage platform data through
-                        the administration panel.
-                    </p>
-
-                    <a href="{% url 'admin:index' %}"
-                       class="btn btn-primary">
-                        Open Administration
-                    </a>
-
-                    {% if perms.garages.change_garage %}
-
-                        <div class="spaced-actions">
-
-                            <a href="{% url 'garages:review_list' %}"
-                               class="btn btn-secondary">
-                                Manage Garage Approvals
-                            </a>
-
-                        </div>
-
-                    {% endif %}
-
-                    {% if perms.services.view_servicecategory and perms.services.add_servicecategory and perms.services.change_servicecategory %}
-
-                        <div class="spaced-actions">
-
-                            <a href="{% url 'services:category_list' %}"
-                               class="btn btn-secondary">
-                                Manage Categories
-                            </a>
-
-                        </div>
-
-                    {% endif %}
-
-
-                {% elif user.role == "service_provider" %}
-
-                    <p class="muted">
-                        Register your garage, obtain admin
-                        approval and publish vehicle services.
+                        Explore available services and book an appointment.
                     </p>
 
                     <div class="form-actions">
 
-                        <a href="{% url 'garages:list' %}"
+                        <a href="{% url 'services:catalog' %}"
                            class="btn btn-primary">
-                            Manage My Garages
+                            Book Service
                         </a>
 
-                        <a href="{% url 'services:provider_list' %}"
+                        <a href="{% url 'bookings:list' %}"
                            class="btn btn-secondary">
-                            Manage My Services
+                            My Bookings
                         </a>
 
                     </div>
 
-
-                {% elif user.role == "customer" %}
+                {% elif user.role == "service_provider" %}
 
                     <p class="muted">
-                        Register your vehicles and explore
-                        available services.
+                        Create appointment slots and manage
+                        your garage service bookings.
                     </p>
 
                     <div class="form-actions">
 
-                        <a href="{% url 'vehicles:list' %}"
+                        <a href="{% url 'bookings:slot_list' %}"
                            class="btn btn-primary">
-                            Manage My Vehicles
+                            Manage Availability
                         </a>
 
-                        <a href="{% url 'services:catalog' %}"
+                        <a href="{% url 'bookings:list' %}"
                            class="btn btn-secondary">
-                            Explore Services
+                            Manage Appointments
                         </a>
+
+                    </div>
+
+                {% elif user.role == "admin" and user.is_staff %}
+
+                    <p class="muted">
+                        Monitor platform activities and appointments.
+                    </p>
+
+                    <div class="form-actions">
+
+                        <a href="{% url 'admin:index' %}"
+                           class="btn btn-primary">
+                            Open Administration
+                        </a>
+
+                        {% if perms.bookings.view_booking %}
+
+                            <a href="{% url 'bookings:list' %}"
+                               class="btn btn-secondary">
+                                Monitor Bookings
+                            </a>
+
+                        {% endif %}
 
                     </div>
 
@@ -304,7 +294,6 @@
         </div>
 
     </div>
-
 </section>
 
 {% endblock %}

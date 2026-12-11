@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block title %}Appointment Time Slots | eGarage{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+    <div class="container">
+
+        <div class="page-heading">
+            <div>
+                <span class="eyebrow text-primary">
+                    APPOINTMENT MANAGEMENT
+                </span>
+                <h1>My Time Slots</h1>
+                <p class="muted">
+                    Manage garage appointment availability.
+                </p>
+            </div>
+
+            <a href="{% url 'bookings:slot_create' %}"
+               class="btn btn-primary">
+                + Create Time Slot
+            </a>
+        </div>
+
+        <div class="review-filters">
+
+            <a href="?period=upcoming"
+               class="btn {% if period == 'upcoming' %}btn-primary{% else %}btn-secondary{% endif %}">
+                Upcoming Slots
+            </a>
+
+            <a href="?period=all"
+               class="btn {% if period == 'all' %}btn-primary{% else %}btn-secondary{% endif %}">
+                All Slots
+            </a>
+
+        </div>
+
+        <div class="panel review-table-wrapper">
+
+            <table class="review-table booking-table">
+
+                <thead>
+                    <tr>
+                        <th>Garage</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for slot in page_obj %}
+
+                        <tr>
+
+                            <td>{{ slot.garage.name }}</td>
+
+                            <td>
+                                {{ slot.start_time|date:"d M Y, h:i A" }}
+                            </td>
+
+                            <td>
+                                {{ slot.end_time|date:"d M Y, h:i A" }}
+                            </td>
+
+                            <td>
+
+                                {% if slot.reserved %}
+
+                                    <span class="booking-badge confirmed">
+                                        Reserved
+                                    </span>
+
+                                {% elif slot.start_time <= now %}
+
+                                    <span class="inactive-badge">
+                                        Past
+                                    </span>
+
+                                {% elif not slot.is_active %}
+
+                                    <span class="inactive-badge">
+                                        Inactive
+                                    </span>
+
+                                {% elif not slot.garage.is_active or not slot.garage.is_approved %}
+
+                                    <span class="inactive-badge">
+                                        Garage unavailable
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-badge">
+                                        Available
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if not slot.reserved and slot.start_time > now %}
+
+                                    <form method="post"
+                                          action="{% url 'bookings:slot_status' slot.pk %}">
+
+                                        {% csrf_token %}
+
+                                        {% if slot.is_active %}
+
+                                            <button type="submit"
+                                                    name="action"
+                                                    value="deactivate"
+                                                    class="btn btn-danger">
+                                                Deactivate
+                                            </button>
+
+                                        {% else %}
+
+                                            <button type="submit"
+                                                    name="action"
+                                                    value="activate"
+                                                    class="btn btn-primary">
+                                                Activate
+                                            </button>
+
+                                        {% endif %}
+
+                                    </form>
+
+                                {% else %}
+
+                                    <span class="muted">Locked</span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="5">
+                                No appointment slots found.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% if page_obj.paginator.num_pages > 1 %}
+
+            <nav class="pagination">
+
+                {% if page_obj.has_previous %}
+                    <a href="?period={{ period }}&amp;page={{ page_obj.previous_page_number }}"
+                       class="btn btn-secondary">
+                        Previous
+                    </a>
+                {% endif %}
+
+                <span>
+                    Page {{ page_obj.number }}
+                    of {{ page_obj.paginator.num_pages }}
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a href="?period={{ period }}&amp;page={{ page_obj.next_page_number }}"
+                       class="btn btn-secondary">
+                        Next
+                    </a>
+                {% endif %}
+
+            </nav>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

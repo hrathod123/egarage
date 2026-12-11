@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Create Time Slot | eGarage{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+    <div class="container">
+
+        <div class="panel form-panel">
+
+            <span class="eyebrow text-primary">
+                GARAGE AVAILABILITY
+            </span>
+
+            <h1>Create Appointment Slot</h1>
+
+            <p class="muted form-description">
+                Select a garage and define its available
+                appointment start and end time.
+            </p>
+
+            <div class="booking-note">
+                Appointment times use the platform timezone
+                (IST). Overlapping slots are not permitted.
+            </div>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                {% include "accounts/form_fields.html" %}
+
+                <div class="form-actions">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Create Time Slot
+                    </button>
+
+                    <a href="{% url 'bookings:slot_list' %}"
+                       class="btn btn-secondary">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
