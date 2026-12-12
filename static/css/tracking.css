@@ -1,0 +1,295 @@
+/* =========================================
+   EGARAGE STEP 10 - LIVE SERVICE TRACKING
+========================================= */
+
+#trackingApp [hidden] {
+    display: none !important;
+}
+
+.tracking-connection,
+.tracking-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.tracking-connection {
+    margin-bottom: 24px;
+}
+
+.tracking-connection p {
+    margin: 8px 0 0;
+    font-size: 13px;
+}
+
+.connection-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    border-radius: 30px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.connection-badge::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.connection-badge.online {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.tracking-progress-panel {
+    margin-bottom: 25px;
+}
+
+.tracking-progress-panel .account-details {
+    overflow-wrap: anywhere;
+}
+
+
+/* SERVICE PROGRESS STEPS */
+
+.tracking-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    position: relative;
+    gap: 15px;
+    padding: 30px 0;
+    margin-bottom: 20px;
+}
+
+.tracking-steps::before {
+    content: "";
+    position: absolute;
+    top: 55px;
+    left: 16.66%;
+    right: 16.66%;
+    height: 3px;
+    background: #dbe3ed;
+}
+
+.tracking-step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    color: #64748b;
+}
+
+.tracking-step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    border: 3px solid #cbd5e1;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.tracking-step small {
+    font-size: 12px;
+}
+
+.tracking-step.done .tracking-step-number {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #ffffff;
+}
+
+.tracking-step.done strong {
+    color: #166534;
+}
+
+.tracking-step.current .tracking-step-number {
+    background: #c2410c;
+    border-color: #c2410c;
+    color: #ffffff;
+    box-shadow: 0 0 0 5px #ffedd5;
+}
+
+.tracking-step.current strong {
+    color: #c2410c;
+}
+
+
+/* PROVIDER STATUS MANAGEMENT */
+
+.provider-tracking-panel {
+    border-top: 4px solid var(--primary, #c2410c);
+    margin-bottom: 25px;
+}
+
+.provider-tracking-panel textarea {
+    resize: vertical;
+    font-family: inherit;
+}
+
+.tracking-feedback {
+    font-size: 13px;
+    color: #475569;
+    margin: 12px 0 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* TRACKING CONTENT GRID */
+
+.tracking-content-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.2fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.tracking-content-grid .panel {
+    min-width: 0;
+}
+
+.tracking-content-grid h2 {
+    font-size: 21px;
+}
+
+
+/* PRIVATE CHAT */
+
+.tracking-chat-panel {
+    border-top: 4px solid var(--primary, #c2410c);
+}
+
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    height: 390px;
+    overflow-y: auto;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 20px 0 10px;
+}
+
+.chat-message {
+    align-self: flex-start;
+    width: fit-content;
+    max-width: 85%;
+    background: #e2e8f0;
+    color: #172337;
+    border-radius: 12px 12px 12px 3px;
+    padding: 12px 15px;
+    overflow-wrap: anywhere;
+}
+
+.chat-message.mine {
+    align-self: flex-end;
+    background: #203754;
+    color: #ffffff;
+    border-radius: 12px 12px 3px 12px;
+}
+
+.chat-message small {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    opacity: 0.85;
+}
+
+.chat-message p {
+    white-space: pre-wrap;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.chat-message time {
+    display: block;
+    font-size: 10px;
+    margin-top: 8px;
+    opacity: 0.8;
+}
+
+.chat-history-note {
+    font-size: 11px;
+    margin-bottom: 18px;
+}
+
+#bookingChatForm textarea {
+    min-height: 80px;
+    font-family: inherit;
+    resize: vertical;
+    margin: 8px 0 12px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .tracking-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .tracking-steps {
+        gap: 8px;
+    }
+
+    .tracking-step strong {
+        font-size: 12px;
+    }
+
+    .tracking-step small {
+        font-size: 10px;
+    }
+
+    .tracking-step-number {
+        width: 42px;
+        height: 42px;
+        font-size: 13px;
+    }
+
+    .tracking-steps::before {
+        top: 50px;
+    }
+
+    .chat-messages {
+        height: 320px;
+        padding: 12px;
+    }
+
+    .chat-message {
+        max-width: 92%;
+    }
+
+    .tracking-connection .btn {
+        width: 100%;
+    }
+
+    .provider-tracking-panel .btn {
+        width: 100%;
+    }
+
+}

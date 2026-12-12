@@ -5,31 +5,41 @@
 {% block content %}
 
 <section class="dashboard-section">
+
     <div class="container">
 
         <div class="page-heading">
 
             <div>
+
                 <span class="eyebrow text-primary">
                     APPOINTMENT DETAILS
                 </span>
+
                 <h1>{{ booking.service_name }}</h1>
+
                 <p class="muted">
-                    View your appointment information.
+                    View and track your appointment.
                 </p>
+
             </div>
 
             <a href="{% url 'bookings:list' %}"
                class="btn btn-secondary">
+
                 Back to Bookings
+
             </a>
 
         </div>
 
+
         <div class="booking-confirmation-panel">
 
             <span class="booking-badge {{ booking.status }}">
+
                 {{ booking.get_status_display }}
+
             </span>
 
             {% if booking.status == "confirmed" %}
@@ -37,6 +47,18 @@
                 <h2>Appointment Confirmed</h2>
 
                 <p>Your garage appointment is reserved.</p>
+
+            {% elif booking.status == "in_progress" %}
+
+                <h2>Service In Progress</h2>
+
+                <p>Your vehicle is being serviced.</p>
+
+            {% elif booking.status == "completed" %}
+
+                <h2>Service Completed</h2>
+
+                <p>Your vehicle service has been completed.</p>
 
             {% else %}
 
@@ -47,20 +69,44 @@
             <span class="muted">Booking Reference</span>
 
             <strong class="booking-reference">
+
                 {{ booking.reference }}
+
             </strong>
 
             <button type="button"
                     class="btn btn-secondary"
                     data-copy-reference="{{ booking.reference }}">
+
                 Copy Reference
+
             </button>
 
             <p id="copyReferenceMessage"
                role="status"
                aria-live="polite"></p>
 
+            <div class="spaced-actions">
+
+                <a href="{% url 'communications:tracking' booking.pk %}"
+                   class="btn btn-primary">
+
+                    {% if user.role == "admin" %}
+
+                        Monitor Service Progress
+
+                    {% else %}
+
+                        Track Service & Chat
+
+                    {% endif %}
+
+                </a>
+
+            </div>
+
         </div>
+
 
         <div class="appointment-layout">
 
@@ -115,6 +161,7 @@
 
             </div>
 
+
             <div class="service-side-panels">
 
                 <div class="panel">
@@ -122,18 +169,32 @@
                     <h2>Appointment Summary</h2>
 
                     <span class="booking-badge {{ booking.status }}">
+
                         {{ booking.get_status_display }}
+
                     </span>
 
                     <h2 class="booking-total">
+
                         ₹{{ booking.booked_price|floatformat:2 }}
+
                     </h2>
 
                     <p class="muted">
+
                         This is the price recorded at booking time.
+
                     </p>
 
+                    <a href="{% url 'communications:tracking' booking.pk %}"
+                       class="btn btn-primary btn-full">
+
+                        View Live Service Progress
+
+                    </a>
+
                 </div>
+
 
                 {% if can_cancel %}
 
@@ -142,7 +203,10 @@
                         <h2>Cancel Appointment</h2>
 
                         <p class="muted">
-                            You can cancel before the appointment begins.
+
+                            You can cancel before
+                            the appointment begins.
+
                         </p>
 
                         <form method="post"
@@ -161,7 +225,9 @@
 
                             <button type="submit"
                                     class="btn btn-danger btn-full">
+
                                 Cancel Booking
+
                             </button>
 
                         </form>
@@ -174,6 +240,7 @@
 
         </div>
 
+
         <div class="panel booking-history-panel">
 
             <h2>Booking History</h2>
@@ -182,9 +249,7 @@
 
                 <strong>Booking created</strong>
 
-                <p>
-                    {{ booking.created_at|date:"d M Y, h:i A" }}
-                </p>
+                <p>{{ booking.created_at|date:"d M Y, h:i A" }}</p>
 
             </div>
 
@@ -193,14 +258,22 @@
                 <div class="history-event">
 
                     <strong>
+
                         {{ item.old_status|title }}
                         → {{ item.new_status|title }}
+
                     </strong>
 
-                    <p>{{ item.remarks|default:"Status updated." }}</p>
+                    <p>
+
+                        {{ item.remarks|default:"Status updated." }}
+
+                    </p>
 
                     <small>
+
                         {{ item.created_at|date:"d M Y, h:i A" }}
+
                     </small>
 
                 </div>
@@ -210,6 +283,7 @@
         </div>
 
     </div>
+
 </section>
 
 {% endblock %}

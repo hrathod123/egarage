@@ -1,0 +1,441 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    Track Service | eGarage
+{% endblock %}
+
+{% block extra_head %}
+    {{ block.super }}
+    <link rel="stylesheet"
+          href="{% static 'css/tracking.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section"
+         id="trackingApp"
+         data-booking-id="{{ booking.pk }}"
+         data-state-url="{% url 'communications:state' booking.pk %}">
+
+    <div class="container">
+
+        <div class="page-heading">
+
+            <div>
+
+                <span class="eyebrow text-primary">
+                    LIVE SERVICE TRACKING
+                </span>
+
+                <h1>{{ booking.service_name }}</h1>
+
+                <p class="muted">
+                    {{ booking.service.garage.name }}
+                    · {{ booking.service.garage.city }}
+                </p>
+
+            </div>
+
+            <a href="{% url 'bookings:detail' booking.pk %}"
+               class="btn btn-secondary">
+                Booking Details
+            </a>
+
+        </div>
+
+
+        <!-- LIVE CONNECTION -->
+
+        <div class="panel tracking-connection">
+
+            <div>
+
+                <span id="connectionStatus"
+                      class="connection-badge">
+                    Connecting...
+                </span>
+
+                <p class="muted">
+                    Service updates appear automatically.
+                </p>
+
+            </div>
+
+            <a href="{% url 'notifications:list' %}"
+               class="btn btn-secondary">
+
+                Notifications
+                (<span id="trackingUnreadCount">{{ state.unread_count }}</span>)
+
+            </a>
+
+        </div>
+
+
+        <!-- SERVICE PROGRESS -->
+
+        <div class="panel tracking-progress-panel">
+
+            <div class="tracking-panel-heading">
+
+                <h2>Service Progress</h2>
+
+                <span id="currentServiceStatus"
+                      class="booking-badge {{ state.status }}"
+                      aria-live="polite">
+
+                    {{ state.status_label }}
+
+                </span>
+
+            </div>
+
+
+            <div id="serviceProgress"
+                 class="tracking-steps"
+                 {% if state.status == "cancelled" %}hidden{% endif %}>
+
+                <div class="tracking-step"
+                     data-progress-status="confirmed">
+
+                    <span class="tracking-step-number">01</span>
+                    <strong>Confirmed</strong>
+                    <small>Appointment reserved</small>
+
+                </div>
+
+                <div class="tracking-step"
+                     data-progress-status="in_progress">
+
+                    <span class="tracking-step-number">02</span>
+                    <strong>In Progress</strong>
+                    <small>Vehicle servicing</small>
+
+                </div>
+
+                <div class="tracking-step"
+                     data-progress-status="completed">
+
+                    <span class="tracking-step-number">03</span>
+                    <strong>Completed</strong>
+                    <small>Service finished</small>
+
+                </div>
+
+            </div>
+
+
+            <p id="cancelledTrackingMessage"
+               class="booking-note"
+               {% if state.status != "cancelled" %}hidden{% endif %}>
+
+                This appointment has been cancelled.
+
+            </p>
+
+
+            <dl class="account-details">
+
+                <dt>Booking Reference</dt>
+                <dd>{{ booking.reference }}</dd>
+
+                <dt>Vehicle</dt>
+                <dd>
+                    {{ booking.vehicle.brand }}
+                    {{ booking.vehicle.model_name }}
+                </dd>
+
+                <dt>Registration</dt>
+                <dd>{{ booking.vehicle.registration_number }}</dd>
+
+                <dt>Appointment</dt>
+                <dd>
+                    {{ booking.slot.start_time|date:"d M Y, h:i A" }}
+                </dd>
+
+                <dt>Booked Price</dt>
+                <dd>₹{{ booking.booked_price|floatformat:2 }}</dd>
+
+            </dl>
+
+        </div>
+
+
+        <!-- PROVIDER STATUS MANAGEMENT -->
+
+        {% if state.can_manage %}
+
+            <div class="panel provider-tracking-panel">
+
+                <h2>Update Service Status</h2>
+
+                <p id="waitingForStart"
+                   class="booking-note"
+                   {% if not state.waiting_for_start %}hidden{% endif %}>
+
+                    You can start the service when the
+                    scheduled appointment time arrives.
+
+                </p>
+
+                <form method="post"
+                      id="serviceStatusForm"
+                      data-live-form
+                      action="{% url 'communications:change_status' booking.pk %}">
+
+                    {% csrf_token %}
+
+                    <div class="form-group">
+
+                        {{ status_form.remarks.label_tag }}
+
+                        {{ status_form.remarks }}
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit"
+                                name="new_status"
+                                value="in_progress"
+                                id="startServiceButton"
+                                class="btn btn-primary"
+                                {% if not state.can_start %}hidden{% endif %}>
+
+                            Start Service
+
+                        </button>
+
+                        <button type="submit"
+                                name="new_status"
+                                value="completed"
+                                id="completeServiceButton"
+                                class="btn btn-primary"
+                                {% if not state.can_complete %}hidden{% endif %}>
+
+                            Complete Service
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <p id="statusActionFeedback"
+                   class="tracking-feedback"
+                   aria-live="polite"></p>
+
+            </div>
+
+        {% endif %}
+
+
+        <div class="tracking-content-grid">
+
+
+            <!-- STATUS HISTORY -->
+
+            <div class="panel">
+
+                <h2>Service Status History</h2>
+
+                <div class="history-event">
+
+                    <strong>Appointment created</strong>
+
+                    <p>
+                        {{ booking.created_at|date:"d M Y, h:i A" }}
+                    </p>
+
+                </div>
+
+                <div id="trackingHistory">
+
+                    {% for item in state.history %}
+
+                        <div class="history-event">
+
+                            <strong>
+                                {{ item.old_status }}
+                                → {{ item.new_status }}
+                            </strong>
+
+                            <p>{{ item.remarks }}</p>
+
+                            <small>{{ item.created_at }}</small>
+
+                        </div>
+
+                    {% empty %}
+
+                        <p class="muted">
+                            No additional status updates yet.
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- PRIVATE CHAT -->
+
+            {% if state.can_chat %}
+
+                <div class="panel tracking-chat-panel">
+
+                    <div class="tracking-panel-heading">
+
+                        <h2>
+
+                            {% if user.role == "customer" %}
+
+                                Chat with Service Provider
+
+                            {% else %}
+
+                                Chat with Customer
+
+                            {% endif %}
+
+                        </h2>
+
+                        <span class="mini-badge">
+                            Private Chat
+                        </span>
+
+                    </div>
+
+
+                    <div id="chatMessages"
+                         class="chat-messages"
+                         role="log"
+                         aria-label="Booking conversation">
+
+                        {% for item in state.messages %}
+
+                            <article class="chat-message {% if item.is_mine %}mine{% endif %}">
+
+                                <small>
+
+                                    {% if item.is_mine %}
+                                        You
+                                    {% else %}
+                                        {{ item.sender }}
+                                    {% endif %}
+
+                                </small>
+
+                                <p>{{ item.message }}</p>
+
+                                <time>{{ item.created_at }}</time>
+
+                            </article>
+
+                        {% empty %}
+
+                            <p class="muted">
+                                Start a conversation about this booking.
+                            </p>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <p class="muted chat-history-note">
+
+                        Showing the latest 100 messages.
+
+                    </p>
+
+
+                    <form method="post"
+                          id="bookingChatForm"
+                          data-live-form
+                          action="{% url 'communications:message_send' booking.pk %}"
+                          {% if not state.can_send %}hidden{% endif %}>
+
+                        {% csrf_token %}
+
+                        <label for="id_message">
+
+                            Your Message
+
+                        </label>
+
+                        {{ message_form.message }}
+
+                        <button type="submit"
+                                class="btn btn-primary btn-full">
+
+                            Send Message
+
+                        </button>
+
+                    </form>
+
+
+                    <p id="chatClosedMessage"
+                       class="booking-note"
+                       {% if state.can_send %}hidden{% endif %}>
+
+                        This conversation is read-only because
+                        the booking is closed.
+
+                    </p>
+
+                    <p id="chatActionFeedback"
+                       class="tracking-feedback"
+                       aria-live="polite"></p>
+
+                </div>
+
+            {% else %}
+
+                <div class="panel">
+
+                    <h2>Communication</h2>
+
+                    <p class="muted">
+
+                        Private conversations are available only
+                        to the booking customer and assigned
+                        service provider.
+
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <noscript>
+
+            <p class="booking-note">
+
+                JavaScript is disabled. Refresh this page
+                to see the latest service updates and messages.
+
+            </p>
+
+        </noscript>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_scripts %}
+
+    {{ block.super }}
+
+    <script src="{% static 'js/tracking.js' %}"
+            defer></script>
+
+{% endblock %}
