@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Account Details | eGarage{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/analytics.css' %}">{% endblock %}
+{% block content %}<section class="dashboard-section eg-analytics"><div class="container">
+<div class="eg-heading"><div><span class="eyebrow text-primary">ADMINISTRATION / ACCOUNTS</span><h1>{{ account.username }}</h1><p class="muted">{{ account.get_role_display }}</p></div><a class="btn btn-secondary" href="{% url 'adminanalytics:users' %}">Back to Users</a></div>
+<div class="panel"><dl class="account-details"><dt>Full name</dt><dd>{{ account.get_full_name|default:'Not provided' }}</dd><dt>Email</dt><dd>{{ account.email|default:'Not provided' }}</dd><dt>Phone</dt><dd>{{ account.phone|default:'Not provided' }}</dd><dt>Joined</dt><dd>{{ account.date_joined|date:'d M Y H:i' }}</dd><dt>Account status</dt><dd>{% if account.is_active %}Active{% else %}Inactive{% endif %}</dd></dl></div>
+{% if perms.accounts.change_user %}<div class="panel eg-section"><h2>Change account access</h2><p class="eg-notice">Account history is preserved. Resolve active bookings before deactivation. Providers must deactivate their garages first. Changes are logged.</p><form method="post" action="{% url 'adminanalytics:account_action' account.pk %}" class="eg-account-form">{% csrf_token %}{{ form.as_p }}<button type="submit" class="btn btn-primary">Save Account Status</button></form></div>{% endif %}
+</div></section>{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}User Management | eGarage{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/analytics.css' %}">{% endblock %}
+{% block content %}<section class="dashboard-section eg-analytics"><div class="container">
+<div class="eg-heading"><div><span class="eyebrow text-primary">ADMINISTRATION / ACCOUNTS</span><h1>User Management</h1><p class="muted">Manage customer and provider account access.</p></div><a href="{% url 'adminanalytics:dashboard' %}" class="btn btn-secondary">Analytics</a></div>
+<div class="panel"><form method="get" class="eg-filter">{{ form.as_p }}<button class="btn btn-primary" type="submit">Search &amp; Filter</button><a href="{% url 'adminanalytics:users' %}" class="btn btn-secondary">Reset</a></form></div>
+<div class="panel eg-section"><div class="eg-table"><table><thead><tr><th>Username</th><th>Name</th><th>Role</th><th>Status</th><th>Joined</th><th>Action</th></tr></thead><tbody>{% for account in page %}<tr><td>{{ account.username }}</td><td>{{ account.get_full_name|default:'—' }}</td><td>{{ account.get_role_display }}</td><td>{% if account.is_active %}<span class="eg-active">Active</span>{% else %}<span class="eg-inactive">Inactive</span>{% endif %}</td><td>{{ account.date_joined|date:'d M Y' }}</td><td><a href="{% url 'adminanalytics:user_detail' account.pk %}" class="btn btn-secondary">View</a></td></tr>{% empty %}<tr><td colspan="6">No matching accounts.</td></tr>{% endfor %}</tbody></table></div>{% include 'adminanalytics/pagination.html' with page_key='page' %}</div>
+</div></section>{% endblock %}

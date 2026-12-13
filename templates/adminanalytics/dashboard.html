@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Admin Analytics | eGarage{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/analytics.css' %}">{% endblock %}
+{% block content %}
+<section class="dashboard-section eg-analytics"><div class="container">
+<div class="eg-heading"><div><span class="eyebrow text-primary">ADMINISTRATION / ANALYTICS</span><h1>Admin Dashboard</h1><p class="muted">Platform performance and operational reports.</p></div><a class="btn btn-secondary" href="{% url 'admin:index' %}">Django Administration</a></div>
+<div class="eg-shortcuts"><a class="btn btn-secondary" href="{% url 'adminanalytics:users' %}">User Management</a><a class="btn btn-secondary" href="{% url 'adminanalytics:transactions' %}{% if date_query %}?{{ date_query }}{% endif %}">Gateway Transactions</a><a class="btn btn-secondary" href="{% url 'bookings:list' %}">Bookings</a><a class="btn btn-secondary" href="{% url 'supportdesk:list' %}">Support &amp; Disputes</a><a class="btn btn-secondary" href="{% url 'reviews:moderation' %}">Review Moderation</a></div>
+<div class="panel"><form method="get" class="eg-filter">{{ form.as_p }}<button class="btn btn-primary" type="submit">Apply Date Range</button><a href="{% url 'adminanalytics:dashboard' %}" class="btn btn-secondary">Reset</a></form></div>
+{% if start %}
+<div class="eg-heading eg-period"><div><h2>{{ start|date:'d M Y' }} – {{ end|date:'d M Y' }}</h2><p class="muted">Dates are inclusive in the configured local timezone.</p></div><div class="eg-shortcuts"><a class="btn btn-secondary" href="{% url 'adminanalytics:export' 'csv' %}?{{ date_query }}">Export CSV</a><a class="btn btn-primary" href="{% url 'adminanalytics:export' 'pdf' %}?{{ date_query }}">Export PDF</a></div></div>
+<p class="eg-notice">TEST MODE: verified payment collections are not actual revenue. Bookings/support counts use creation dates and current statuses; account and garage totals are current snapshots. Payment trends use local verification time. Rankings use visible reviews created in the selected period.</p>
+<div class="eg-kpi-grid">{% for label,value in kpis %}<article class="panel eg-kpi"><p>{{ label }}</p><strong>{{ value }}</strong></article>{% endfor %}</div>
+<p id="eg-chart-status" class="muted" role="status"></p>
+<div class="eg-chart-grid">
+<article class="panel"><h2>Booking trends</h2><div class="eg-chart"><canvas id="eg-bookings" role="img" aria-label="Daily booking counts"></canvas></div></article>
+<article class="panel"><h2>Verified test collections (INR)</h2><div class="eg-chart"><canvas id="eg-payments" role="img" aria-label="Daily test collections"></canvas></div></article>
+<article class="panel"><h2>Booking status</h2><div class="eg-chart"><canvas id="eg-booking-status" role="img" aria-label="Current statuses of bookings created in range"></canvas></div>{% for label,value in booking_status %}<div class="eg-stat-line"><span>{{ label }}</span><strong>{{ value }}</strong></div>{% endfor %}</article>
+<article class="panel"><h2>Support status</h2><div class="eg-chart"><canvas id="eg-support-status" role="img" aria-label="Current support statuses"></canvas></div>{% for label,value in support_status %}<div class="eg-stat-line"><span>{{ label }}</span><strong>{{ value }}</strong></div>{% endfor %}</article>
+</div>
+<div class="panel eg-section"><h2>Service performance — top 10</h2><div class="eg-table"><table><thead><tr><th>Service</th><th>Garage</th><th>Bookings</th><th>Completed</th></tr></thead><tbody>{% for item in services %}<tr><td>{{ item.service__name }}</td><td>{{ item.service__garage__name }}</td><td>{{ item.total }}</td><td>{{ item.completed }}</td></tr>{% empty %}<tr><td colspan="4">No records in this period.</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="panel eg-section"><h2>Top-rated garages — top 10</h2><div class="eg-table"><table><thead><tr><th>Garage</th><th>Average / 5</th><th>Verified reviews</th></tr></thead><tbody>{% for item in garages %}<tr><td><a href="{% url 'reviews:garage_reviews' item.booking__service__garage_id %}">{{ item.booking__service__garage__name }}</a></td><td>{{ item.average|floatformat:2 }}</td><td>{{ item.total }}</td></tr>{% empty %}<tr><td colspan="3">No visible verified reviews in this period.</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="panel eg-section"><h2>Verified payment methods</h2><div class="eg-table"><table><thead><tr><th>Method</th><th>Payments</th><th>INR (test)</th></tr></thead><tbody>{% for item in methods %}<tr><td>{{ item.payment_method }}</td><td>{{ item.total }}</td><td>{{ item.amount|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="3">No verified payments.</td></tr>{% endfor %}</tbody></table></div></div>
+<details class="panel eg-section"><summary>Daily report data (chart alternative)</summary><div class="eg-table"><table><thead><tr><th>Date</th><th>Bookings</th><th>Verified INR</th></tr></thead><tbody>{% for d in daily %}<tr><td>{{ d.day }}</td><td>{{ d.bookings }}</td><td>{{ d.amount|floatformat:2 }}</td></tr>{% endfor %}</tbody></table></div></details>
+{{ chart|json_script:'eg-chart-data' }}
+{% endif %}
+</div></section>{% endblock %}
+{% block extra_scripts %}{{ block.super }}{% if start %}<script src="{% static 'vendor/chart.umd.min.js' %}" defer></script><script src="{% static 'js/analytics.js' %}" defer></script>{% endif %}{% endblock %}

@@ -11,6 +11,8 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('core.urls')),
     path('accounts/', include('accounts.urls')),
+    # Keep existing dashboard URL names; intercept the admin page only.
+    path('dashboard/admin/', include('adminanalytics.urls')),
     path('dashboard/', include('dashboard.urls')),
     path('vehicles/', include('vehicles.urls')),
     path('garages/', include('garages.urls')),

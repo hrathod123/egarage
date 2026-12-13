@@ -66,10 +66,11 @@
                             </div>
                         </details>
                     {% elif user.role == "admin" and user.is_staff %}
-                        {% if perms.garages.change_garage or perms.services.view_servicecategory and perms.services.add_servicecategory and perms.services.change_servicecategory or perms.reviews.view_review or perms.support.view_dispute %}
+                        {% if perms.accounts.view_user or perms.garages.change_garage or perms.services.view_servicecategory and perms.services.add_servicecategory and perms.services.change_servicecategory or perms.reviews.view_review or perms.support.view_dispute %}
                             <details class="eg-nav-group">
                                 <summary>Manage</summary>
                                 <div class="eg-nav-dropdown">
+                                    {% if perms.accounts.view_user %}<a href="{% url 'adminanalytics:users' %}">User Management</a>{% endif %}
                                     {% if perms.garages.change_garage %}<a href="{% url 'garages:review_list' %}">Garage Approvals</a>{% endif %}
                                     {% if perms.services.view_servicecategory and perms.services.add_servicecategory and perms.services.change_servicecategory %}<a href="{% url 'services:category_list' %}">Categories</a>{% endif %}
                                     {% if perms.reviews.view_review %}<a href="{% url 'reviews:moderation' %}">Review Moderation</a>{% endif %}
