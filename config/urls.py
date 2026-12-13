@@ -2,12 +2,15 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from .deployment_health import health
+from .deployment_media import media_image
 
 admin.site.site_header = 'eGarage Administration'
 admin.site.site_title = 'eGarage Admin'
 admin.site.index_title = 'Welcome to eGarage Dashboard'
 
 urlpatterns = [
+    path("healthz/", health, name="deployment_health"),
     path('admin/', admin.site.urls),
     path('', include('core.urls')),
     path('accounts/', include('accounts.urls')),
@@ -27,6 +30,8 @@ urlpatterns = [
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+else:
+    urlpatterns += [path("media/<path:name>", media_image, name="deployment_media")]
 
 handler400 = 'qualitygate.errors.bad_request'
 handler403 = 'qualitygate.errors.forbidden'
