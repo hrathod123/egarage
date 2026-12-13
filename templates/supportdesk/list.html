@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Support & Disputes | eGarage{% endblock %}
+{% block content %}
+<section class="dashboard-section sd"><div class="container">
+  <div class="sd-heading"><div><span class="eyebrow text-primary">{% if admin_mode %}ADMINISTRATION{% else %}HELP CENTER{% endif %}</span>
+    <h1>{% if admin_mode %}Support &amp; Dispute Management{% else %}My Support Tickets{% endif %}</h1>
+    <p class="muted">{% if admin_mode %}Review complaints, assign administrators and resolve tickets.{% else %}Raise a request and follow its progress with our support team.{% endif %}</p></div>
+    {% if not admin_mode %}<a class="btn btn-primary" href="{% url 'supportdesk:create' %}">+ Create Ticket</a>{% endif %}</div>
+  <div class="sd-stats">{% for label,count in counts %}<div class="panel"><p>{{ label }}</p><strong>{{ count }}</strong></div>{% endfor %}</div>
+  <form method="get" class="panel sd-filters">
+    <label>Search<input type="search" name="q" value="{{ q }}" maxlength="200" placeholder="Subject or SUP-000001"></label>
+    <label>Status<select name="status"><option value="">All statuses</option>{% for value,label in status_choices %}<option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    <label>Priority<select name="priority"><option value="">All priorities</option>{% for value,label in priority_choices %}<option value="{{ value }}" {% if priority == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    {% if admin_mode %}<label>Assignment<select name="assigned"><option value="">All tickets</option><option value="mine" {% if assigned == 'mine' %}selected{% endif %}>Assigned to me</option><option value="unassigned" {% if assigned == 'unassigned' %}selected{% endif %}>Unassigned</option></select></label>{% endif %}
+    <div class="sd-actions"><button class="btn btn-primary" type="submit">Filter</button><a class="btn btn-secondary" href="{% url 'supportdesk:list' %}">Reset</a></div>
+  </form>
+  <div class="sd-list">
+  {% for case in page %}{% with record=case.record %}
+    <article class="panel sd-ticket"><div class="sd-heading"><div><span class="sd-ref">{{ case.reference }}</span><h2>{{ record.subject }}</h2><p class="muted">{{ record.get_category_display }} · {% if case.booking %}{{ case.booking.service_name }}{% else %}General support{% endif %}</p></div><div class="sd-badges"><span class="sd-badge sd-{{ record.status }}">{{ record.get_status_display }}</span><span class="sd-badge sd-{{ case.priority }}">{{ case.get_priority_display }}</span></div></div>
+    <p class="sd-wrap">{{ record.description|truncatechars:180 }}</p>
+    <div class="sd-heading sd-ticket-foot"><small class="muted">{{ record.created_at|date:'d M Y, h:i A' }}{% if admin_mode %} · {{ record.raised_by.username }} · Assigned: {{ record.assigned_admin.username|default:'Unassigned' }}{% endif %}</small><a class="btn btn-secondary" href="{% url 'supportdesk:detail' case.pk %}">View Ticket</a></div></article>
+  {% endwith %}{% empty %}<div class="panel"><h2>No tickets found</h2><p class="muted">Try different filters{% if not admin_mode %} or create a new support ticket{% endif %}.</p></div>{% endfor %}</div>
+  {% if page.has_other_pages %}<nav class="sd-pages" aria-label="Ticket pages">{% if page.has_previous %}<a href="?{% if params %}{{ params }}&amp;{% endif %}page={{ page.previous_page_number }}">Previous</a>{% endif %}<span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="?{% if params %}{{ params }}&amp;{% endif %}page={{ page.next_page_number }}">Next</a>{% endif %}</nav>{% endif %}
+</div></section>
+{% endblock %}

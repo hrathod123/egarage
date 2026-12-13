@@ -1,0 +1,49 @@
+/* eGarage support desk. Scoped to avoid changing existing modules. */
+.sd .sd-heading {display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:22px;}
+.sd h1, .sd h2, .sd h3 {overflow-wrap:anywhere;}
+.sd .sd-stats {display:grid; grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px;}
+.sd .sd-stats strong {font-size:30px;color:#14243c;}
+.sd .sd-stats p {color:#64748b;margin:0 0 8px;}
+.sd .sd-filters {display:flex; flex-wrap:wrap; gap:12px; align-items:end;margin-bottom:24px;}
+.sd .sd-filters label {flex:1 1 145px;min-width:0;}
+.sd .sd-actions,.sd .sd-badges {display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.sd .sd-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+.sd .sd-ticket {display:flex;flex-direction:column;min-width:0;}
+.sd .sd-ticket h2 {font-size:20px;margin:7px 0;}
+.sd .sd-ticket-foot {margin:16px 0 0; margin-top:auto; padding-top:16px;}
+.sd .sd-ref {font-size:12px;letter-spacing:.05em;font-weight:700;color:#c2410c;}
+.sd .sd-badge {display:inline-block;font-size:12px;font-weight:600;padding:6px 10px;border-radius:50px;background:#e2e8f0;color:#334155;white-space:nowrap;}
+.sd .sd-open {background:#dbeafe;color:#1d4ed8;}
+.sd .sd-under_review,.sd .sd-medium {background:#fef3c7;color:#92400e;}
+.sd .sd-resolved,.sd .sd-low {background:#dcfce7;color:#166534;}
+.sd .sd-high {background:#ffedd5;color:#9a3412;}
+.sd .sd-urgent {background:#fee2e2;color:#991b1b;}
+.sd .sd-layout {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start;}
+.sd .sd-management {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:22px;}
+.sd .sd-layout .panel,.sd .sd-management .panel {min-width:0;}
+.sd .sd-form {display:grid;gap:15px;}
+.sd label {display:block;font-weight:600;}
+.sd input:not([type=hidden]),.sd select,.sd textarea {width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#14243c;font:inherit;}
+.sd textarea {resize:vertical;min-height:90px;}
+.sd .errorlist {color:#991b1b;margin:5px 0;padding-left:18px;}
+.sd .sd-form .btn {justify-self:start;}
+.sd .sd-summary {margin-bottom:22px;}
+.sd .sd-meta {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;}
+.sd dt {color:#64748b;font-size:13px;}
+.sd dd {margin:5px 0;overflow-wrap:anywhere;}
+.sd .sd-wrap {overflow-wrap:anywhere;}
+.sd .sd-text {line-height:1.65;margin-bottom:18px;}
+.sd .sd-note,.sd .sd-resolution {padding:14px;border-radius:10px;background:#f1f5f9;margin:15px 0;}
+.sd .sd-resolution {background:#ecfdf5;border-left:4px solid #16a34a;}
+.sd .sd-chat {display:flex;flex-direction:column;gap:12px;background:#f8fafc;border:1px solid #dbe3ed;border-radius:12px;padding:15px;max-height:440px;min-height:160px;overflow:auto;margin:15px 0;}
+.sd .sd-message {align-self:flex-start;max-width:85%;padding:12px;background:#e2e8f0;color:#14243c;border-radius:10px;overflow-wrap:anywhere;}
+.sd .sd-message.sd-mine {align-self:flex-end;background:#203754;color:#fff;}
+.sd .sd-message strong,.sd .sd-message small {font-size:12px;}
+.sd .sd-message p {white-space:pre-wrap;margin:6px 0;}
+.sd .sd-history {border-left:3px solid #c2410c;padding:0 0 14px 14px;margin:12px 0;}
+.sd .sd-history p {margin:5px 0;}
+.sd .sd-history small {color:#64748b;}
+.sd .sd-pages {display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:18px 0;}
+.sd a:focus-visible,.sd button:focus-visible,.sd input:focus-visible,.sd textarea:focus-visible,.sd select:focus-visible {outline:2px solid #c2410c;outline-offset:2px;}
+@media(max-width:850px){.sd .sd-list,.sd .sd-layout,.sd .sd-management{grid-template-columns:1fr;}.sd .sd-stats{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:480px){.sd .sd-meta{grid-template-columns:1fr;}.sd .sd-message{max-width:94%;}.sd .sd-heading>.btn,.sd .sd-form .btn{width:100%;}.sd .sd-filters label{flex-basis:100%;}}

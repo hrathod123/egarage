@@ -55,6 +55,9 @@
                     <h2 class="booking-total">₹{{ booking.booked_price|floatformat:2 }}</h2>
                     <p class="muted">This is the price recorded at booking time.</p>
                     <a href="{% url 'communications:tracking' booking.pk %}" class="btn btn-secondary btn-full">View Live Service Progress</a>
+                    {% if user.role == "customer" or user.role == "service_provider" %}
+                        <a href="{% url 'supportdesk:create' %}?booking={{ booking.pk }}" class="btn btn-secondary btn-full">Get Support / Raise Complaint</a>
+                    {% endif %}
                     {% if booking.status == "completed" %}
                         {% if user.role == "customer" %}
                             <a href="{% url 'payments:checkout' booking.pk %}" class="btn btn-primary btn-full">Payment &amp; Invoice</a>

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Create Support Ticket | eGarage{% endblock %}
+{% block content %}
+<section class="dashboard-section sd"><div class="container">
+  <div class="sd-heading"><div><span class="eyebrow text-primary">HELP CENTER</span><h1>Create Support Ticket</h1><p class="muted">Tell us what happened. Our team will investigate.</p></div><a href="{% url 'supportdesk:list' %}" class="btn btn-secondary">Back to Support</a></div>
+  <div class="sd-layout"><form class="panel sd-form" method="post">{% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}<div>{{ field.label_tag }} {{ field }} {{ field.errors }}{% if field.name == 'booking' %}<small class="muted">Choose one of your bookings for a service, pricing, delay or payment complaint.</small>{% endif %}{% if field.name == 'description' %}<small class="muted" data-sd-count="id_description" data-max="4000"></small>{% endif %}</div>{% endfor %}
+    <button type="submit" class="btn btn-primary">Submit Ticket</button></form>
+    <aside class="panel"><h2>Before you submit</h2><p>Include the problem, when it happened, and what help you need.</p><p class="sd-note">Do not include passwords, card numbers, CVV, UPI PIN or OTP. For a payment dispute, select the affected booking.</p><p class="muted">Support resolution does not automatically initiate a refund.</p></aside>
+  </div>
+</div></section>
+{% endblock %}
+{% block extra_scripts %}{{ block.super }}<script src="{% static 'js/supportdesk.js' %}" defer></script>{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ case.reference }} | eGarage Support{% endblock %}
+{% block content %}
+<section class="dashboard-section sd"><div class="container">
+  <div class="sd-heading"><div><span class="eyebrow text-primary">SUPPORT TICKET · {{ case.reference }}</span><h1 class="sd-wrap">{{ record.subject }}</h1><p class="muted">Created {{ record.created_at|date:'d M Y, h:i A' }}</p></div><a href="{% url 'supportdesk:list' %}" class="btn btn-secondary">Back to Tickets</a></div>
+  <div class="panel sd-summary"><div class="sd-heading"><h2>Ticket Information</h2><div class="sd-badges"><span class="sd-badge sd-{{ record.status }}">{{ record.get_status_display }}</span><span class="sd-badge sd-{{ case.priority }}">{{ case.get_priority_display }} Priority</span></div></div>
+    <dl class="sd-meta"><div><dt>Category</dt><dd>{{ record.get_category_display }}</dd></div><div><dt>Raised by</dt><dd>{{ record.raised_by.username }}</dd></div><div><dt>Assigned support</dt><dd>{% if record.assigned_admin %}{% if admin_mode %}{{ record.assigned_admin.username }}{% else %}Support team{% endif %}{% else %}Unassigned{% endif %}</dd></div><div><dt>Booking</dt><dd>{% if case.booking %}{{ case.booking.service_name }} · {{ case.booking.reference }}{% else %}General support{% endif %}</dd></div></dl>
+    <h3>Original Complaint</h3><div class="sd-wrap sd-text">{{ record.description|linebreaksbr }}</div>
+    {% if record.resolution %}<div class="sd-resolution"><h3>Resolution</h3><p class="sd-wrap">{{ record.resolution|linebreaksbr }}</p><small>{{ record.resolved_at|date:'d M Y, h:i A' }}</small></div>{% endif %}
+    {% if case.booking and not admin_mode %}<a class="btn btn-secondary" href="{% url 'bookings:detail' case.booking.pk %}">View Booking</a>{% endif %}
+  </div>
+  {% if assignment_form or status_form %}<div class="sd-management">
+    {% if assignment_form %}<form class="panel sd-form" method="post" action="{% url 'supportdesk:assign' case.pk %}">{% csrf_token %}<h2>Assignment &amp; Priority</h2>{{ assignment_form.as_p }}<button type="submit" class="btn btn-primary">Save Assignment</button></form>{% endif %}
+    {% if status_form %}<form class="panel sd-form" method="post" action="{% url 'supportdesk:status' case.pk %}">{% csrf_token %}<h2>Update Status</h2>{{ status_form.as_p }}<p class="muted">Assign an administrator before review. Enter a resolution to resolve, or remarks to close/reopen.</p><button type="submit" class="btn btn-primary">Update Status</button></form>{% endif %}
+  </div>{% endif %}
+  <div class="sd-layout">
+    <div class="panel"><h2>Private Support Conversation</h2><p class="muted">Only the requester and authorized administrators can read this conversation.</p>
+      <div class="sd-chat" id="sdChat" role="log" aria-label="Support replies">
+      {% for item in reply_page %}<article class="sd-message {% if item.sender_id == user.pk %}sd-mine{% endif %}"><strong>{% if item.sender_id == user.pk %}You{% elif item.sender_id == record.raised_by_id %}Requester{% else %}Support Team{% endif %}{% if admin_mode %} · {{ item.sender.username }}{% endif %}</strong><p>{{ item.body }}</p><small>{{ item.created_at|date:'d M Y, h:i A' }}</small></article>{% empty %}<p class="muted">No replies yet.</p>{% endfor %}</div>
+      {% if reply_page.has_other_pages %}<nav class="sd-pages" aria-label="Conversation pages">{% if reply_page.has_previous %}<a href="?chat_page={{ reply_page.previous_page_number }}&amp;history_page={{ history_page.number }}">Older</a>{% endif %}<span>{{ reply_page.number }}/{{ reply_page.paginator.num_pages }}</span>{% if reply_page.has_next %}<a href="?chat_page={{ reply_page.next_page_number }}&amp;history_page={{ history_page.number }}">Newer</a>{% endif %}</nav>{% endif %}
+      {% if reply_form %}<form method="post" class="sd-form" action="{% url 'supportdesk:reply' case.pk %}">{% csrf_token %}{{ reply_form.as_p }}<small class="muted" data-sd-count="id_body" data-max="2000"></small><button type="submit" class="btn btn-primary">Send Reply</button></form>{% else %}<p class="sd-note">This conversation is read-only.</p>{% endif %}
+      <p><a href="{% url 'supportdesk:detail' case.pk %}">Refresh conversation</a></p>
+    </div>
+    <div class="panel"><h2>Ticket History</h2><p class="muted">Newest updates first</p>
+      {% for event in history_page %}<article class="sd-history"><strong>{{ event.action }}</strong>{% if event.old_status or event.new_status %}<p>{{ event.old_status|default:'New'|title }} → {{ event.new_status|title }}</p>{% endif %}{% if event.details %}<p class="sd-wrap">{% if event.action == "Assignment / priority changed" and not admin_mode %}Assignment or priority updated.{% else %}{{ event.details|linebreaksbr }}{% endif %}</p>{% endif %}<small>{{ event.created_at|date:'d M Y, h:i A' }}{% if admin_mode and event.actor %} · {{ event.actor.username }}{% endif %}</small></article>{% empty %}<p class="muted">No history yet.</p>{% endfor %}
+      {% if history_page.has_other_pages %}<nav class="sd-pages" aria-label="History pages">{% if history_page.has_previous %}<a href="?history_page={{ history_page.previous_page_number }}&amp;chat_page={{ reply_page.number }}">Newer</a>{% endif %}<span>{{ history_page.number }}/{{ history_page.paginator.num_pages }}</span>{% if history_page.has_next %}<a href="?history_page={{ history_page.next_page_number }}&amp;chat_page={{ reply_page.number }}">Older</a>{% endif %}</nav>{% endif %}
+    </div>
+  </div>
+</div></section>
+{% endblock %}
+{% block extra_scripts %}{{ block.super }}<script src="{% static 'js/supportdesk.js' %}" defer></script>{% endblock %}
