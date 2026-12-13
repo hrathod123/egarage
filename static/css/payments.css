@@ -1,0 +1,26 @@
+/* Step 11: checkout and transaction history; preserves previous card styles. */
+.payment-layout {display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start;}
+.payment-layout .panel {min-width:0;overflow-wrap:anywhere;}
+.payment-layout h2 {margin:16px 0;}
+.payment-summary {border-top:4px solid var(--primary,#c2410c);}
+.payment-methods {display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;}
+.payment-methods span {padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;color:#334155;background:#f8fafc;font-size:13px;}
+.payment-summary .btn,.payment-history-card .btn {margin-top:10px;}
+.payment-feedback {font-size:14px;line-height:1.6;color:#475569;margin:14px 0;min-height:20px;}
+.payment-history-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
+.payment-history-card {min-width:0;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere;}
+.payment-history-card h2 {font-size:20px;margin:6px 0;}
+.payment-history-card .booking-total {font-size:26px!important;}
+.payment-id {font-family:monospace;font-size:12px;overflow-wrap:anywhere;color:#475569;}
+.payment-history-card details {margin-bottom:8px;font-size:13px;}
+.payment-history-card details summary {cursor:pointer;font-weight:600;}
+@media(max-width:1500px) {
+    .nav-inner {flex-wrap:wrap;}
+    .menu-toggle {display:block;}
+    .nav-links {display:none;flex-direction:column;align-items:stretch;width:100%;padding:15px 0;gap:12px;}
+    .nav-links.open {display:flex;}
+    .nav-links form .btn {width:100%;}
+}
+@media(max-width:1000px) {.payment-history-grid {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:760px) {.payment-layout {grid-template-columns:1fr;}.payment-history-grid {grid-template-columns:1fr;}}
+@media(max-width:540px) {.payment-layout .panel {padding:18px;}.payment-summary .booking-total {font-size:29px!important;}}

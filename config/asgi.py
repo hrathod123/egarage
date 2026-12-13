@@ -1,36 +1,16 @@
 import os
-
 from django.core.asgi import get_asgi_application
-
 from channels.auth import AuthMiddlewareStack
 from channels.routing import ProtocolTypeRouter, URLRouter
 from channels.security.websocket import AllowedHostsOriginValidator
 
-
-os.environ.setdefault(
-    "DJANGO_SETTINGS_MODULE",
-    "config.realtime_settings"
-)
-
-
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.payment_settings')
 django_asgi_application = get_asgi_application()
-
-
 from communications.routing import websocket_urlpatterns
 
-
 application = ProtocolTypeRouter({
-
-    "http": django_asgi_application,
-
-    "websocket": AllowedHostsOriginValidator(
-
-        AuthMiddlewareStack(
-
-            URLRouter(websocket_urlpatterns)
-
-        )
-
-    )
-
+    'http': django_asgi_application,
+    'websocket': AllowedHostsOriginValidator(
+        AuthMiddlewareStack(URLRouter(websocket_urlpatterns))
+    ),
 })

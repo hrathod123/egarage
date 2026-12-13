@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Payment &amp; Invoice | eGarage{% endblock %}
+{% block content %}
+<section class="dashboard-section">
+    <div class="container">
+        <div class="page-heading">
+            <div><span class="eyebrow text-primary">SECURE TEST CHECKOUT</span><h1>{% if payment %}Payment Verified{% else %}Complete Your Payment{% endif %}</h1><p class="muted">{{ booking.service_name }} · {{ booking.service.garage.name }}</p></div>
+            <a class="btn btn-secondary" href="{% url 'bookings:detail' booking.pk %}">Back to Booking</a>
+        </div>
+        <div class="payment-layout">
+            <article class="panel">
+                <span class="booking-badge completed">Service Completed</span>
+                <h2>Booking Summary</h2>
+                <dl class="account-details">
+                    <dt>Booking reference</dt><dd>{{ booking.reference }}</dd>
+                    <dt>Vehicle</dt><dd>{{ booking.vehicle.brand }} {{ booking.vehicle.model_name }}</dd>
+                    <dt>Garage</dt><dd>{{ booking.service.garage.name }}</dd>
+                    <dt>Service</dt><dd>{{ booking.service_name }}</dd>
+                    <dt>Booked amount</dt><dd>₹{{ booking.booked_price|floatformat:2 }}</dd>
+                </dl>
+                <p class="booking-note">Test mode only. No real money will be transferred. Payment does not change the Completed service status.</p>
+            </article>
+            <article class="panel payment-summary">
+                {% if payment %}
+                    <span class="booking-badge completed">Verified Test Payment</span>
+                    <h2 class="booking-total">₹{{ payment.amount|floatformat:2 }}</h2>
+                    <dl class="account-details">
+                        <dt>Payment ID</dt><dd>{{ payment.razorpay_payment_id }}</dd>
+                        <dt>Method</dt><dd>{{ payment.get_payment_method_display }}</dd>
+                        <dt>Verified at</dt><dd>{{ payment.paid_at|date:"d M Y, h:i A" }}</dd>
+                    </dl>
+                    {% if invoice %}
+                        <p class="muted">Invoice: {{ invoice.invoice_number }}</p>
+                        <a class="btn btn-primary btn-full" href="{% url 'payments:invoice' booking.pk %}">Download PDF Invoice</a>
+                    {% else %}
+                        <p class="booking-note">Invoice needs administrator reconciliation. Do not pay again.</p>
+                    {% endif %}
+                {% else %}
+                    <span class="eyebrow text-primary">AMOUNT PAYABLE</span>
+                    <h2 class="booking-total">₹{{ booking.booked_price|floatformat:2 }}</h2>
+                    <div class="payment-methods"><span>UPI</span><span>Credit / Debit Card</span><span>Supported Wallets</span></div>
+                    <form method="post" id="checkoutForm" data-start="{% url 'payments:start' booking.pk %}" data-verify="{% url 'payments:verify' booking.pk %}" data-refresh="{% url 'payments:refresh' booking.pk %}">
+                        {% csrf_token %}
+                        <button type="button" id="payNow" class="btn btn-primary btn-full">Pay ₹{{ booking.booked_price|floatformat:2 }}</button>
+                        <button type="button" id="refreshPayment" class="btn btn-secondary btn-full">Check Payment Status</button>
+                    </form>
+                    <p id="paymentFeedback" role="status" aria-live="polite" class="payment-feedback"></p>
+                    <noscript><p>JavaScript is required to open Razorpay Checkout.</p></noscript>
+                    <p class="muted">Use only Razorpay test payment details. If the checkout closes or a request times out, check payment status before retrying.</p>
+                {% endif %}
+                <a href="{% url 'payments:history' %}" class="btn btn-secondary btn-full">Payment History</a>
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% block extra_scripts %}
+    {{ block.super }}
+    {% if not payment %}
+        <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+        <script src="{% static 'js/payments.js' %}" defer></script>
+    {% endif %}
+{% endblock %}

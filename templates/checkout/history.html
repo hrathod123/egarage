@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Payment History | eGarage{% endblock %}
+{% block content %}
+<section class="dashboard-section">
+    <div class="container">
+        <div class="page-heading">
+            <div><span class="eyebrow text-primary">TEST TRANSACTIONS</span>
+                <h1>{% if user.role == 'admin' %}Transaction Monitoring{% elif user.role == 'service_provider' %}Garage Payment Monitoring{% else %}My Payments{% endif %}</h1>
+                <p class="muted">Completed services, verified payments and recent gateway attempts.</p>
+            </div>
+            <a class="btn btn-secondary" href="{% url 'bookings:list' %}">Bookings</a>
+        </div>
+        <div class="payment-history-grid">
+            {% for row in rows %}
+                <article class="panel payment-history-card">
+                    <div class="booking-card-header">
+                        {% if row.payment %}<span class="booking-badge completed">Paid (Test)</span>
+                        {% elif row.order %}<span class="booking-badge confirmed">Order / Unverified</span>
+                        {% else %}<span class="booking-badge">Unpaid</span>{% endif %}
+                        <small>#{{ row.booking.reference|stringformat:"s"|slice:":8" }}</small>
+                    </div>
+                    <h2>{{ row.booking.service_name }}</h2>
+                    <p class="muted">{{ row.booking.service.garage.name }}</p>
+                    {% if user.role != 'customer' %}<p>Customer: {{ row.booking.customer.get_full_name|default:row.booking.customer.username }}</p>{% endif %}
+                    <p class="booking-total">₹{{ row.booking.booked_price|floatformat:2 }}</p>
+                    {% if row.payment %}
+                        <p>{{ row.payment.get_payment_method_display }} · {{ row.payment.paid_at|date:"d M Y, h:i A" }}</p>
+                        <p class="payment-id">{{ row.payment.razorpay_payment_id }}</p>
+                    {% endif %}
+                    {% if row.attempts %}
+                        <details><summary>Recent gateway attempts (up to 5)</summary>
+                            {% for attempt in row.attempts %}
+                                <p class="payment-id">{{ attempt.gateway_payment_id }} · {{ attempt.get_status_display }} · {{ attempt.updated_at|date:"d M Y, h:i A" }}</p>
+                            {% endfor %}
+                        </details>
+                    {% endif %}
+                    {% if user.role == 'customer' %}
+                        {% if row.has_invoice %}
+                            <a class="btn btn-primary btn-full" href="{% url 'payments:invoice' row.booking.pk %}">Download Invoice</a>
+                        {% else %}
+                            <a class="btn btn-primary btn-full" href="{% url 'payments:checkout' row.booking.pk %}">Payment &amp; Invoice</a>
+                        {% endif %}
+                    {% endif %}
+                    <a class="btn btn-secondary btn-full" href="{% url 'bookings:detail' row.booking.pk %}">Booking Details</a>
+                </article>
+            {% empty %}
+                <div class="empty-state"><h2>No completed services found</h2><p>Payments are available after service completion.</p></div>
+            {% endfor %}
+        </div>
+        {% if page_obj.paginator.num_pages > 1 %}
+            <nav class="pagination" aria-label="Payment history pagination">
+                {% if page_obj.has_previous %}<a class="btn btn-secondary" href="?page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}
+                <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                {% if page_obj.has_next %}<a class="btn btn-secondary" href="?page={{ page_obj.next_page_number }}">Next</a>{% endif %}
+            </nav>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

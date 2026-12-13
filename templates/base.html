@@ -1,219 +1,72 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>
-        {% block title %}eGarage{% endblock %}
-    </title>
-
-    <link rel="stylesheet"
-          href="{% static 'css/style.css' %}">
-
-    <link rel="stylesheet"
-          href="{% static 'css/customer.css' %}">
-
-    <link rel="stylesheet"
-          href="{% static 'css/provider.css' %}">
-
-    <link rel="stylesheet"
-          href="{% static 'css/services.css' %}">
-
-    <link rel="stylesheet"
-          href="{% static 'css/bookings.css' %}">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}eGarage{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/customer.css' %}">
+    <link rel="stylesheet" href="{% static 'css/provider.css' %}">
+    <link rel="stylesheet" href="{% static 'css/services.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bookings.css' %}">
+    <link rel="stylesheet" href="{% static 'css/payments.css' %}">
     {% block extra_head %}{% endblock %}
-
 </head>
-
 <body>
-
     <header class="navbar">
-
         <div class="container nav-inner">
-
-            <a class="brand" href="{% url 'core:home' %}">
-                e<span>Garage</span>
-            </a>
-
-            <button class="menu-toggle"
-                    id="menuToggle"
-                    type="button"
-                    aria-label="Toggle navigation"
-                    aria-controls="navLinks"
-                    aria-expanded="false">
-                &#9776;
-            </button>
-
+            <a class="brand" href="{% url 'core:home' %}">e<span>Garage</span></a>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">&#9776;</button>
             <nav class="nav-links" id="navLinks">
-
                 <a href="{% url 'core:home' %}">Home</a>
-
-                <a href="{% url 'services:catalog' %}">
-                    Services
-                </a>
-
+                <a href="{% url 'services:catalog' %}">Services</a>
                 {% if user.is_authenticated %}
-
-                    <a href="{% url 'dashboard:home' %}">
-                        Dashboard
-                    </a>
-
+                    <a href="{% url 'dashboard:home' %}">Dashboard</a>
                     {% if user.role == "customer" %}
-
-                        <a href="{% url 'vehicles:list' %}">
-                            My Vehicles
-                        </a>
-
-                        <a href="{% url 'bookings:list' %}">
-                            My Bookings
-                        </a>
-
-                        <a href="{% url 'accounts:profile' %}">
-                            My Profile
-                        </a>
-
+                        <a href="{% url 'vehicles:list' %}">My Vehicles</a>
+                        <a href="{% url 'bookings:list' %}">My Bookings</a>
+                        <a href="{% url 'payments:history' %}">My Payments</a>
+                        <a href="{% url 'accounts:profile' %}">My Profile</a>
                     {% elif user.role == "service_provider" %}
-
-                        <a href="{% url 'garages:list' %}">
-                            My Garages
-                        </a>
-
-                        <a href="{% url 'services:provider_list' %}">
-                            My Services
-                        </a>
-
-                        <a href="{% url 'bookings:slot_list' %}">
-                            Time Slots
-                        </a>
-
-                        <a href="{% url 'bookings:list' %}">
-                            Appointments
-                        </a>
-
-                        <a href="{% url 'garages:profile' %}">
-                            My Profile
-                        </a>
-
+                        <a href="{% url 'garages:list' %}">My Garages</a>
+                        <a href="{% url 'services:provider_list' %}">My Services</a>
+                        <a href="{% url 'bookings:slot_list' %}">Time Slots</a>
+                        <a href="{% url 'bookings:list' %}">Appointments</a>
+                        <a href="{% url 'payments:history' %}">Payments</a>
+                        <a href="{% url 'garages:profile' %}">My Profile</a>
                     {% elif user.role == "admin" and user.is_staff %}
-
-                        {% if perms.garages.change_garage %}
-
-                            <a href="{% url 'garages:review_list' %}">
-                                Garage Approvals
-                            </a>
-
-                        {% endif %}
-
-                        {% if perms.services.view_servicecategory and perms.services.add_servicecategory and perms.services.change_servicecategory %}
-
-                            <a href="{% url 'services:category_list' %}">
-                                Categories
-                            </a>
-
-                        {% endif %}
-
-                        {% if perms.bookings.view_booking %}
-
-                            <a href="{% url 'bookings:list' %}">
-                                Bookings
-                            </a>
-
-                        {% endif %}
-
+                        {% if perms.garages.change_garage %}<a href="{% url 'garages:review_list' %}">Garage Approvals</a>{% endif %}
+                        {% if perms.services.view_servicecategory and perms.services.add_servicecategory and perms.services.change_servicecategory %}<a href="{% url 'services:category_list' %}">Categories</a>{% endif %}
+                        {% if perms.bookings.view_booking %}<a href="{% url 'bookings:list' %}">Bookings</a>{% endif %}
+                        {% if perms.payments.view_payment and perms.bookings.view_booking %}<a href="{% url 'payments:history' %}">Transactions</a>{% endif %}
                     {% endif %}
-
-                    <a href="{% url 'notifications:list' %}">
-                        Notifications
-                    </a>
-
-                    <form method="post"
-                          action="{% url 'accounts:logout' %}">
-
-                        {% csrf_token %}
-
-                        <button type="submit"
-                                class="btn btn-primary">
-                            Logout
-                        </button>
-
+                    <a href="{% url 'notifications:list' %}">Notifications</a>
+                    <form method="post" action="{% url 'accounts:logout' %}">
+                        {% csrf_token %}<button type="submit" class="btn btn-primary">Logout</button>
                     </form>
-
                 {% else %}
-
-                    <a href="{% url 'accounts:provider_register' %}">
-                        Become a Partner
-                    </a>
-
-                    <a href="{% url 'accounts:login' %}">
-                        Login
-                    </a>
-
-                    <a href="{% url 'accounts:customer_register' %}"
-                       class="btn btn-primary">
-                        Get Started
-                    </a>
-
+                    <a href="{% url 'accounts:provider_register' %}">Become a Partner</a>
+                    <a href="{% url 'accounts:login' %}">Login</a>
+                    <a href="{% url 'accounts:customer_register' %}" class="btn btn-primary">Get Started</a>
                 {% endif %}
-
             </nav>
-
         </div>
-
     </header>
-
     {% if messages %}
-
         <div class="container alerts">
-
-            {% for message in messages %}
-
-                <div class="alert {{ message.tags }}"
-                     role="status">
-                    {{ message }}
-                </div>
-
-            {% endfor %}
-
+            {% for message in messages %}<div class="alert {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
         </div>
-
     {% endif %}
-
-    <main class="main-content">
-
-        {% block content %}{% endblock %}
-
-    </main>
-
+    <main class="main-content">{% block content %}{% endblock %}</main>
     <footer class="footer">
-
         <div class="container footer-inner">
-
-            <div>
-                <strong>eGarage</strong>
-                <p>Vehicle Service & Maintenance Platform</p>
-            </div>
-
-            <p>
-                &copy; {% now "Y" %} eGarage.
-                All rights reserved.
-            </p>
-
+            <div><strong>eGarage</strong><p>Vehicle Service &amp; Maintenance Platform</p></div>
+            <p>&copy; {% now "Y" %} eGarage. All rights reserved.</p>
         </div>
-
     </footer>
-
     <script src="{% static 'js/main.js' %}"></script>
-
     <script src="{% static 'js/bookings.js' %}" defer></script>
-
     {% block extra_scripts %}{% endblock %}
-
 </body>
 </html>
