@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Top Rated Garages &amp; Services | eGarage{% endblock %}
+{% block content %}
+<section class="dashboard-section"><div class="container">
+    <div class="page-heading"><div><span class="eyebrow text-primary">CUSTOMER RECOMMENDATIONS</span><h1>Top Rated Garages &amp; Services</h1><p class="muted">Ranked by average verified rating, then number of reviews. Only currently public listings are included.</p></div><a href="{% url 'services:catalog' %}" class="btn btn-secondary">Explore Services</a></div>
+    <h2 class="review-section-title">Top Rated Garages</h2><div class="review-grid">
+    {% for garage in garages %}<article class="panel review-panel">
+        {% if garage.image %}<img class="review-listing-image" src="{{ garage.image.url }}" alt="{{ garage.name }}" loading="lazy">{% endif %}
+        <span class="muted">Rank {{ forloop.counter }}</span><h2>{{ garage.name }}</h2><p>{{ garage.city }}</p>
+        <p><span class="review-stars">★</span> <strong>{{ garage.review_average|floatformat:1 }}/5</strong> ({{ garage.review_count }} review{{ garage.review_count|pluralize }})</p>
+        <a class="btn btn-primary" href="{% url 'reviews:garage_reviews' garage.pk %}">Read Garage Reviews</a><a class="btn btn-secondary" href="{% url 'services:garage_detail' garage.pk %}">View Garage</a>
+    </article>{% empty %}<div class="panel">No rated garages yet.</div>{% endfor %}</div>
+    <h2 class="review-section-title">Top Rated Services</h2><div class="review-grid">
+    {% for service in services %}<article class="panel review-panel">
+        {% if service.image %}<img class="review-listing-image" src="{{ service.image.url }}" alt="{{ service.name }}" loading="lazy">{% endif %}
+        <span class="muted">Rank {{ forloop.counter }}</span><h2>{{ service.name }}</h2><p>{{ service.garage.name }} · {{ service.garage.city }}</p>
+        <p><span class="review-stars">★</span> <strong>{{ service.review_average|floatformat:1 }}/5</strong> ({{ service.review_count }} review{{ service.review_count|pluralize }})</p><p>₹{{ service.price|floatformat:2 }}</p>
+        <a class="btn btn-primary" href="{% url 'reviews:service_reviews' service.pk %}">Read Service Reviews</a><a class="btn btn-secondary" href="{% url 'services:detail' service.pk %}">View Service</a>
+    </article>{% empty %}<div class="panel">No rated services yet.</div>{% endfor %}</div>
+</div></section>
+{% endblock %}

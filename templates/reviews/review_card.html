@@ -1,0 +1,15 @@
+{% load eg_review_tags %}
+<article class="review-entry">
+    <div class="review-entry-header">
+        <div>
+            <strong>Verified customer</strong>
+            <div><span class="review-stars" aria-hidden="true">{{ review.rating|rating_stars }}</span> <span>{{ review.rating }}/5</span></div>
+        </div>
+        <small class="muted">{{ review.created_at|date:"d M Y" }}</small>
+    </div>
+    <p class="muted">{{ review.booking.service_name }}</p>
+    {% if review.comment %}<p class="review-text">{{ review.comment }}</p>{% else %}<p class="muted">Rating only.</p>{% endif %}
+    {% if review.provider_response %}
+        <div class="review-reply"><strong>Service Provider Response</strong><p class="review-text">{{ review.provider_response }}</p><small class="muted">{{ review.responded_at|date:"d M Y, h:i A" }}</small></div>
+    {% endif %}
+</article>

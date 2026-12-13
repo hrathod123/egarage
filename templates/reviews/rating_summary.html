@@ -1,0 +1,8 @@
+<div class="review-summary-inline">
+    {% if summary.count %}
+        <span class="review-stars" aria-hidden="true">★</span>
+        <strong>{{ summary.average|floatformat:1 }}/5</strong> ({{ summary.count }} review{{ summary.count|pluralize }})
+    {% else %}<span class="muted">Not yet rated</span>{% endif %}
+    {% if kind == 'service' %}<a href="{% url 'reviews:service_reviews' pk %}">Read reviews</a>
+    {% else %}<a href="{% url 'reviews:garage_reviews' pk %}">Read garage reviews</a>{% endif %}
+</div>

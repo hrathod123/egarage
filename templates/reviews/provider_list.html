@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Customer Reviews | eGarage{% endblock %}
+{% block content %}
+<section class="dashboard-section"><div class="container">
+    <div class="page-heading"><div><span class="eyebrow text-primary">PROVIDER FEEDBACK</span><h1>Customer Reviews</h1><p class="muted">Read and respond to feedback for your own garages.</p></div><a href="{% url 'dashboard:home' %}" class="btn btn-secondary">Dashboard</a></div>
+    <div class="review-grid">
+    {% for review in page_obj %}<article class="panel review-panel">
+        <h2>{{ review.booking.service.garage.name }}</h2>
+        {% if not review.is_visible %}<p class="review-notice">Hidden by administrator. Replies are disabled.</p>{% endif %}
+        {% include "reviews/review_card.html" %}
+        {% if review.is_visible %}<a href="{% url 'reviews:respond' review.booking_id %}" class="btn btn-primary">{% if review.provider_response %}Edit Response{% else %}Respond to Review{% endif %}</a>{% endif %}
+    </article>{% empty %}<div class="panel">No reviews for your garages yet.</div>{% endfor %}
+    </div>{% include "reviews/pagination.html" %}
+</div></section>
+{% endblock %}

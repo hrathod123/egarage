@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}My Reviews | eGarage{% endblock %}
+{% block content %}
+<section class="dashboard-section"><div class="container">
+    <div class="page-heading"><div><span class="eyebrow text-primary">CUSTOMER FEEDBACK</span><h1>My Reviews</h1><p class="muted">Rate your completed services and manage your feedback.</p></div><a href="{% url 'bookings:list' %}" class="btn btn-secondary">My Bookings</a></div>
+    <div class="review-grid">
+    {% for booking in page_obj %}
+        <article class="panel review-panel">
+            <span class="booking-badge completed">Verified completed service</span>
+            <h2>{{ booking.service_name }}</h2><p class="muted">{{ booking.service.garage.name }}</p>
+            {% if booking.review %}
+                {% if not booking.review.is_visible %}<p class="review-notice">Hidden by moderation. You can edit your feedback, but cannot republish or delete it until restored.</p>{% endif %}
+                {% include "reviews/review_card.html" with review=booking.review %}
+                <a href="{% url 'reviews:write' booking.pk %}" class="btn btn-primary">Edit Review</a>
+                {% if booking.review.is_visible %}<form method="post" action="{% url 'reviews:delete' booking.pk %}" data-review-delete>{% csrf_token %}<button class="btn btn-danger" type="submit">Delete Review</button></form>{% endif %}
+            {% else %}<p class="muted">You have not reviewed this service.</p><a class="btn btn-primary" href="{% url 'reviews:write' booking.pk %}">Write Review</a>{% endif %}
+        </article>
+    {% empty %}<div class="panel"><h2>No completed services yet</h2><p>Reviews become available after a service is completed.</p></div>{% endfor %}
+    </div>
+    {% include "reviews/pagination.html" %}
+</div></section>
+{% endblock %}

@@ -58,8 +58,10 @@
                     {% if booking.status == "completed" %}
                         {% if user.role == "customer" %}
                             <a href="{% url 'payments:checkout' booking.pk %}" class="btn btn-primary btn-full">Payment &amp; Invoice</a>
+                            <a href="{% url 'reviews:write' booking.pk %}" class="btn btn-secondary btn-full">{% if booking.review %}Manage My Review{% else %}Write a Review{% endif %}</a>
                         {% elif user.role == "service_provider" %}
                             <a href="{% url 'payments:history' %}" class="btn btn-primary btn-full">View Payments</a>
+                            <a href="{% url 'reviews:provider_list' %}" class="btn btn-secondary btn-full">Customer Reviews</a>
                         {% elif user.role == "admin" and perms.payments.view_payment and perms.bookings.view_booking %}
                             <a href="{% url 'payments:history' %}" class="btn btn-primary btn-full">Monitor Transactions</a>
                         {% endif %}

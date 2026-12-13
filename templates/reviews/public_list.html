@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ subject.name }} Reviews | eGarage{% endblock %}
+{% block content %}
+<section class="dashboard-section"><div class="container">
+    <div class="page-heading"><div><span class="eyebrow text-primary">VERIFIED {{ kind|upper }} REVIEWS</span><h1>{{ subject.name }}</h1><p class="muted">Feedback from customers with completed appointments.</p></div>
+        {% if kind == 'Service' %}<a href="{% url 'services:detail' subject.pk %}" class="btn btn-secondary">View Service</a>{% else %}<a href="{% url 'services:garage_detail' subject.pk %}" class="btn btn-secondary">View Garage</a>{% endif %}
+    </div>
+    <div class="panel review-score"><div><span class="eyebrow">AVERAGE RATING</span><h2>{% if summary.count %}<span class="review-stars">★</span> {{ summary.average|floatformat:1 }}/5{% else %}Not yet rated{% endif %}</h2><p>{{ summary.count }} verified review{{ summary.count|pluralize }}</p></div><a href="{% url 'reviews:top_rated' %}" class="btn btn-primary">Explore Top Rated</a></div>
+    <div class="review-grid">{% for review in page_obj %}<div class="panel">{% include "reviews/review_card.html" %}</div>{% empty %}<div class="panel">No public reviews yet.</div>{% endfor %}</div>
+    {% include "reviews/pagination.html" %}
+</div></section>
+{% endblock %}

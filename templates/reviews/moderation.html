@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Review Moderation | eGarage{% endblock %}
+{% block content %}
+<section class="dashboard-section"><div class="container">
+    <div class="page-heading"><div><span class="eyebrow text-primary">ADMINISTRATION</span><h1>Review Moderation</h1><p class="muted">Hide or restore inappropriate content. Negative ratings alone are not a reason to hide feedback.</p></div><a href="{% url 'dashboard:home' %}" class="btn btn-secondary">Dashboard</a></div>
+    <div class="review-filters">
+        <a href="?status=all" class="btn {% if selected_status == 'all' %}btn-primary{% else %}btn-secondary{% endif %}">All</a>
+        <a href="?status=visible" class="btn {% if selected_status == 'visible' %}btn-primary{% else %}btn-secondary{% endif %}">Visible</a>
+        <a href="?status=hidden" class="btn {% if selected_status == 'hidden' %}btn-primary{% else %}btn-secondary{% endif %}">Hidden</a>
+    </div>
+    <div class="review-grid">
+    {% for review in page_obj %}<article class="panel review-panel">
+        <h2>{{ review.booking.service.garage.name }}</h2>
+        <p class="muted">Customer: {{ review.booking.customer.username }}</p>
+        <p><strong>{% if review.is_visible %}Visible{% else %}Hidden{% endif %}</strong></p>
+        {% include "reviews/review_card.html" %}
+        {% if can_moderate %}<form method="post" action="{% url 'reviews:moderate' review.booking_id %}">{% csrf_token %}
+            {% if review.is_visible %}<button class="btn btn-danger" name="action" value="hide">Hide Review</button>
+            {% else %}<button class="btn btn-primary" name="action" value="restore">Restore Review</button>{% endif %}
+        </form>{% endif %}
+    </article>{% empty %}<div class="panel">No reviews match this filter.</div>{% endfor %}
+    </div>{% include "reviews/pagination.html" %}
+</div></section>
+{% endblock %}

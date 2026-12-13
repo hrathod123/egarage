@@ -19,6 +19,7 @@ urlpatterns = [
     path('notifications/', include('notifications.urls')),
     path('communications/', include('communications.urls')),
     path('payments/', include('checkout.urls')),
+    path('reviews/', include('reviews.urls')),
 ]
 
 if settings.DEBUG:

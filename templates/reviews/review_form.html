@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Write Review | eGarage{% endblock %}
+{% block content %}
+<section class="dashboard-section"><div class="container">
+    <div class="panel review-form-panel">
+        <span class="eyebrow text-primary">VERIFIED COMPLETED SERVICE</span>
+        <h1>{% if review %}Edit Your Review{% else %}Write Your Review{% endif %}</h1>
+        <h2>{{ booking.service_name }}</h2><p class="muted">{{ booking.service.garage.name }}</p>
+        {% if review and not review.is_visible %}<p class="review-notice">Your review is hidden. Editing does not restore public visibility.</p>{% endif %}
+        {% if review.provider_response %}<p class="muted">Changing your rating or comment clears the old provider response.</p>{% endif %}
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="intent" value="{% if review %}edit{% else %}create{% endif %}">
+            {{ form.non_field_errors }}
+            <fieldset class="star-fieldset"><legend>{{ form.rating.label }}</legend>{{ form.rating.errors }}
+                <div class="star-options" data-star-options>
+                    {% for radio in form.rating %}
+                    <label class="star-option">{{ radio.tag }}<span class="star-symbol" aria-hidden="true">★</span><span class="star-label">{{ radio.choice_label }}</span></label>
+                    {% endfor %}
+                </div><p data-star-feedback class="muted" aria-live="polite">Choose 1 to 5 stars.</p>
+            </fieldset>
+            <div class="form-group">{{ form.comment.label_tag }} {{ form.comment }} {{ form.comment.errors }}<small class="muted">Optional; maximum 1000 characters.</small></div>
+            <div class="form-actions"><button class="btn btn-primary" type="submit">{% if review %}Save Changes{% else %}Submit Review{% endif %}</button><a href="{% url 'reviews:customer_list' %}" class="btn btn-secondary">Cancel</a></div>
+        </form>
+    </div>
+</div></section>
+{% endblock %}
