@@ -27,3 +27,8 @@ urlpatterns = [
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+handler400 = 'qualitygate.errors.bad_request'
+handler403 = 'qualitygate.errors.forbidden'
+handler404 = 'qualitygate.errors.not_found'
+handler500 = 'qualitygate.errors.server_error'

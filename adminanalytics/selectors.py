@@ -1,4 +1,5 @@
-from datetime import timedelta
+from datetime import datetime, time, timedelta
+from django.utils import timezone
 from decimal import Decimal
 from django.contrib.auth import get_user_model
 from django.db.models import Avg, Count, Sum, Q, Exists, OuterRef
@@ -14,7 +15,10 @@ from reviews.selectors import public_reviews
 ZERO = Decimal('0.00')
 
 def date_scope(qs, field, start, end):
-    return qs.filter(**{field + '__date__range': (start, end)})
+    tz = timezone.get_current_timezone()
+    lower = timezone.make_aware(datetime.combine(start, time.min), tz)
+    upper = timezone.make_aware(datetime.combine(end + timedelta(days=1), time.min), tz)
+    return qs.filter(**{field + '__gte': lower, field + '__lt': upper})
 
 def verified_payments():
     # Step 11 uses one gateway order per booking. Match captured evidence to the
@@ -63,15 +67,18 @@ def report(start, end):
         day = start + timedelta(days=offset)
         daily.append({'day': day.isoformat(), 'bookings': daily_b.get(day, 0), 'amount': daily_p.get(day, ZERO)})
     methods = list(paid.order_by().values('payment_method').annotate(total=Count('pk'), amount=Sum('amount')).order_by('payment_method'))
+    user_counts = users.aggregate(customers=Count('pk', filter=Q(role='customer')),
+                                  providers=Count('pk', filter=Q(role='service_provider')))
+    payment_totals = paid.aggregate(total=Sum('amount'), count=Count('pk'))
     kpis = [
-        ('Customers (current total)', users.filter(role='customer').count()),
-        ('Providers (current total)', users.filter(role='service_provider').count()),
+        ('Customers (current total)', user_counts['customers']),
+        ('Providers (current total)', user_counts['providers']),
         ('Approved active garages (current)', Garage.objects.filter(is_active=True,is_approved=True).count()),
         ('New customer/provider accounts', date_scope(users,'date_joined',start,end).count()),
-        ('Bookings created', bookings.count()),
+        ('Bookings created', sum(bcounts.values())),
         ('Completed bookings (current status)', bcounts.get('completed', 0)),
-        ('Verified INR test collections', paid.aggregate(total=Sum('amount'))['total'] or ZERO),
-        ('Verified successful payments', paid.count()),
+        ('Verified INR test collections', payment_totals['total'] or ZERO),
+        ('Verified successful payments', payment_totals['count']),
         ('Gateway attempts last updated', attempts.count()),
         ('Support cases created', sum(support.values())),
         ('Open / under-review cases in period', support.get('open',0)+support.get('under_review',0)),

@@ -14,10 +14,12 @@
     <link rel="stylesheet" href="{% static 'css/reviews.css' %}">
     <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
     <link rel="stylesheet" href="{% static 'css/supportdesk.css' %}">
+    <link rel="stylesheet" href="{% static 'css/final-ui.css' %}">
     {% block extra_head %}{% endblock %}
 </head>
 <body>
-    <header class="navbar{% if user.is_authenticated and user.role == 'service_provider' %} provider-navbar{% elif user.is_authenticated and user.role == 'admin' and user.is_staff %} admin-navbar{% elif user.is_authenticated and user.role == 'customer' %} customer-navbar{% endif %}">
+    <a class="eg-skip-link" href="#eg-main-content">Skip to main content</a>
+    <header class="navbar eg-shell{% if user.is_authenticated and user.role == 'service_provider' %} provider-navbar{% elif user.is_authenticated and user.role == 'admin' and user.is_staff %} admin-navbar{% elif user.is_authenticated and user.role == 'customer' %} customer-navbar{% endif %}">
         <div class="container nav-inner">
             <a class="brand" href="{% url 'core:home' %}">e<span>Garage</span></a>
             <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">&#9776;</button>
@@ -100,7 +102,7 @@
             {% for message in messages %}<div class="alert {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
         </div>
     {% endif %}
-    <main class="main-content">{% block content %}{% endblock %}</main>
+    <main class="main-content" id="eg-main-content" tabindex="-1">{% block content %}{% endblock %}</main>
     <footer class="footer">
         <div class="container footer-inner">
             <div><strong>eGarage</strong><p>Vehicle Service &amp; Maintenance Platform</p></div>
@@ -110,6 +112,7 @@
     <script src="{% static 'js/main.js' %}"></script>
     <script src="{% static 'js/bookings.js' %}" defer></script>
     <script src="{% static 'js/reviews.js' %}" defer></script>
+    <script src="{% static 'js/final-ui.js' %}" defer></script>
     {% block extra_scripts %}{% endblock %}
 </body>
 </html>

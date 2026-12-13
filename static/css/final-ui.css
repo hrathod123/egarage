@@ -1,0 +1,49 @@
+/* Final eGarage layout. Loaded after the existing role-specific styles. */
+:root { --eg-focus:#b45309; --eg-text:#14243c; --eg-border:#dbe3ed; }
+.eg-skip-link { position:absolute; left:12px; top:12px; transform:translateY(-200%); z-index:1500; background:white; color:#14243c; padding:12px; border-radius:6px; }
+.eg-skip-link:focus { transform:none; }
+:where(a,button,input,select,textarea,summary):focus-visible { outline:3px solid var(--eg-focus); outline-offset:3px; }
+.eg-shell { overflow:visible; z-index:1100; }
+.eg-shell .nav-inner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; overflow:visible; }
+.eg-shell .brand { flex:none; white-space:nowrap; }
+.eg-shell .nav-links { min-width:0; }
+.eg-shell .nav-links > a,.eg-shell .nav-links > form,.eg-shell .eg-nav-group { flex-shrink:0; white-space:nowrap; }
+.eg-shell .nav-links > form { margin:0; }
+.eg-shell .eg-nav-group > summary { min-height:44px; align-items:center; }
+.eg-shell .eg-nav-dropdown a { white-space:normal; overflow-wrap:anywhere; }
+.eg-shell .menu-toggle { min-height:44px; min-width:44px; }
+.main-content { min-width:0; }
+.main-content :where(img,video,svg,canvas) { max-width:100%; }
+.main-content :where(input:not([type=checkbox]):not([type=radio]),select,textarea) { max-width:100%; min-width:0; }
+.main-content :where(h1,h2,h3,p,dd) { overflow-wrap:anywhere; }
+.main-content :where(.panel,.stat-card,.quick-action,.service-card,.garage-card) { min-width:0; }
+.main-content :where(.table-responsive,.table-wrapper,.table-wrap,.table-scroll) { max-width:100%; overflow-x:auto; }
+.eg-table-scroll { width:100%; max-width:100%; overflow-x:auto; overscroll-behavior-inline:contain; }
+.eg-table-scroll > table { min-width:560px; }
+.eg-table-scroll:focus-visible { outline:3px solid var(--eg-focus); outline-offset:2px; }
+@media (min-width:1400px) {
+  .eg-shell .menu-toggle { display:none!important; }
+  .eg-shell .nav-inner { flex-wrap:nowrap; }
+  .eg-shell .nav-links { position:static; display:flex!important; flex:1; flex-wrap:nowrap; justify-content:flex-end; align-items:center; gap:clamp(8px,0.85vw,15px); width:auto; padding:0; background:transparent; box-shadow:none; }
+  .eg-shell .nav-links > a,.eg-shell .eg-nav-group > summary { font-size:14px; }
+  .eg-shell .eg-nav-dropdown { position:absolute; top:100%; right:0; min-width:205px; max-width:280px; }
+}
+@media (max-width:1399px) {
+  .eg-shell .menu-toggle { display:inline-flex!important; align-items:center; justify-content:center; margin-left:auto; }
+  .eg-shell .nav-inner { flex-wrap:wrap; }
+  .eg-shell .nav-links { position:static!important; display:flex!important; flex:0 0 100%; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:4px; width:100%; padding:8px 0 12px; box-shadow:none; max-height:70vh; overflow-y:auto; }
+  .eg-shell.eg-nav-ready:not(.eg-menu-open) .nav-links { display:none!important; }
+  .eg-shell .nav-links > a,.eg-shell .eg-nav-group > summary { display:flex; align-items:center; padding:10px 12px; min-height:44px; }
+  .eg-shell .eg-nav-dropdown { position:static; width:100%; min-width:0; margin:2px 0 6px; }
+  .eg-shell .nav-links > form .btn { width:100%; min-height:44px; }
+}
+@media (max-width:767px) {
+  .main-content .container { max-width:100%; width:100%; padding-inline:16px; }
+  .main-content :where(.dashboard-header,.section-heading) { flex-wrap:wrap; gap:12px; }
+  .main-content :where(.stats-grid,.quick-action-grid,.dashboard-details) { grid-template-columns:minmax(0,1fr); }
+  .main-content :where(input:not([type=checkbox]):not([type=radio]),select,textarea) { font-size:16px; }
+  .footer .footer-inner { flex-wrap:wrap; gap:12px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .eg-shell *, .eg-skip-link { animation:none!important; transition:none!important; }
+}
