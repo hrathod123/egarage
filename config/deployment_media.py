@@ -203,3 +203,48 @@ def media_image(request, name):
     )
 
     return response
+
+# Temporary production media diagnostics
+
+import logging
+import traceback
+from functools import wraps
+
+_media_logger = logging.getLogger("django.request")
+_original_media_image = media_image
+
+
+@wraps(_original_media_image)
+def media_image(request, name):
+
+    _media_logger.warning(
+        "MEDIA_DIAG settings=%s cloud=%s storage=%s",
+        settings.SETTINGS_MODULE,
+        getattr(settings, "USE_SUPABASE_STORAGE", False),
+        default_storage.__class__.__name__,
+    )
+
+    try:
+        response = _original_media_image(request, name)
+
+        _media_logger.warning(
+            "MEDIA_DIAG response=%s",
+            response.status_code,
+        )
+
+        return response
+
+    except Http404 as error:
+
+        frame = traceback.extract_tb(
+            error.__traceback__
+        )[-1]
+
+        _media_logger.warning(
+            "MEDIA_DIAG 404 line=%s code=%s cause=%s",
+            frame.lineno,
+            frame.line,
+            type(error.__cause__).__name__,
+        )
+
+        raise
