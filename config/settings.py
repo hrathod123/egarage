@@ -208,3 +208,43 @@ if os.getenv("VERCEL") == "1":
     SECURE_PROXY_SSL_HEADER = (
         "HTTP_X_FORWARDED_PROTO", "https"
     )
+    
+    
+# ==========================================
+# SUPABASE CLOUD MEDIA STORAGE
+# ==========================================
+
+USE_SUPABASE_STORAGE = (
+    os.getenv("USE_SUPABASE_STORAGE", "0") == "1"
+)
+
+if USE_SUPABASE_STORAGE:
+    from botocore.config import Config
+    from django.conf.global_settings import STORAGES as DEFAULT_STORAGES
+
+    STORAGES = {
+        **DEFAULT_STORAGES,
+        **globals().get("STORAGES", {}),
+    }
+
+    STORAGES["default"] = {
+        "BACKEND": "config.cloud_storage.SupabaseMediaStorage",
+        "OPTIONS": {
+            "access_key": os.environ["SUPABASE_S3_ACCESS_KEY"],
+            "secret_key": os.environ["SUPABASE_S3_SECRET_KEY"],
+            "bucket_name": os.environ["SUPABASE_S3_BUCKET"],
+            "endpoint_url": os.environ["SUPABASE_S3_ENDPOINT"],
+            "region_name": os.environ["SUPABASE_S3_REGION"],
+            "default_acl": None,
+            "file_overwrite": False,
+            "querystring_auth": True,
+            "client_config": Config(
+                signature_version="s3v4",
+                s3={"addressing_style": "path"},
+                request_checksum_calculation="when_required",
+                response_checksum_validation="when_required",
+                connect_timeout=15,
+                read_timeout=30,
+            ),
+        },
+    }

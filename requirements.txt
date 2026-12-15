@@ -34,3 +34,7 @@ tzdata==2026.6
 ujson==6.1.0
 urllib3==2.8.0
 zope.interface==8.7
+django-storages==1.14.6
+boto3==1.45.0
+botocore==1.45.0
+s3transfer==0.19.4
