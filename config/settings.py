@@ -174,3 +174,37 @@ SESSION_COOKIE_AGE = 86400
 if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+    
+    
+# ==========================================
+# VERCEL DEPLOYMENT CONFIGURATION
+# ==========================================
+
+import os
+
+if os.getenv("VERCEL") == "1":
+    DEBUG = False
+
+    vercel_hosts = [
+        "egarage-5rm5-delta.vercel.app",
+        os.getenv("VERCEL_URL"),
+        os.getenv("VERCEL_BRANCH_URL"),
+        os.getenv("VERCEL_PROJECT_PRODUCTION_URL"),
+    ]
+
+    ALLOWED_HOSTS = list(dict.fromkeys(
+        ALLOWED_HOSTS + [
+            host for host in vercel_hosts if host
+        ]
+    ))
+
+    CSRF_TRUSTED_ORIGINS = list(dict.fromkeys(
+        globals().get("CSRF_TRUSTED_ORIGINS", []) + [
+            f"https://{host}"
+            for host in vercel_hosts if host
+        ]
+    ))
+
+    SECURE_PROXY_SSL_HEADER = (
+        "HTTP_X_FORWARDED_PROTO", "https"
+    )
